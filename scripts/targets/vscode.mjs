@@ -14,7 +14,7 @@ const a = (hex, alpha) => `${hex.slice(0, 7)}${alpha}`;
 // title bar / activity bar / status bar = bg_darker, side bar / panels /
 // inactive tabs = bg_dark, editor = bg, widgets and menus = bg_light.
 // Àlàárì red is the brand accent (active borders, badges, progress); blue is
-// for actions and links; semantic colors: error red, warning yellow, info blue.
+// for actions and links; error, warning and info use the palette's status colors.
 // Secondary text (inactive tabs, descriptions, placeholders) uses ui.muted,
 // which passes 4.5:1 on every surface; comment is for code only.
 export function workbench(v) {

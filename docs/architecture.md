@@ -58,7 +58,7 @@ palette/ile-oyo.json           the only place colors are defined (both variants)
 
 scripts/lib/palette.mjs        load + validate (rules below); shared by check and build
 scripts/lib/syntax.mjs         syntax roles (below), shared by every code-coloring target
-scripts/lib/status.mjs         status roles (below), shared by every target that shows status
+scripts/lib/status.mjs         status colors and their tints (below), for every target that shows status
 scripts/lib/changelog.mjs      reads one version's CHANGELOG entry
 scripts/check-palette.mjs      npm run check
 scripts/build.mjs              npm run build: validate, then run every target
@@ -103,6 +103,7 @@ Borrowed from Dracula, per variant:
 
 - `palette`: bg, fg, selection, comment, and the syntax accents
   (red, orange, yellow, green, cyan, blue, purple, pink)
+- `status`: error, warning, info, success (see Status colors)
 - `ui`: background scale (bg_darker → bg_lighter, float) and `muted`, the
   secondary UI text color (inactive tabs, descriptions, placeholders)
 - `ansi`: color0–color15 for terminals
@@ -116,6 +117,9 @@ pass (target 4.6:1, so hex rounding can't drop it below 4.5). Stored as hex.
 
 - **Contrast:** every text color (fg, comment, each accent) must reach
   **4.5:1** against its variant's `bg` (WCAG 2.1 AA).
+- **Status colors:** `status` has exactly error, warning, info and success,
+  no two alike, each 4.5:1 or more against `bg`, `ui.bg_dark` and
+  `ui.bg_darker`.
 - **ANSI contrast:** colors 1–6, 8 and 9–14 must reach 4.5:1 in both variants.
   Black and white swap roles by mode: in Alẹ́ (dark), white (7, 15) is text and
   black (0) is exempt; in Ọ̀sán (light), black (0) is text and white (7, 15) is
@@ -151,30 +155,39 @@ bold: heading, strong).
 | tag | pink | heading | purple |
 | regex | red | emphasis / strong | yellow / orange |
 
-## Status roles
+## Status colors
 
-Which palette color means error, warning, info and success. Defined once in
-`scripts/lib/status.mjs` (`STATUS`, also exported from the JS tokens) and used
-by every target that shows status (CSS, VS Code, JetBrains, Kate, Typora). They
-are aliases of accents, not new colors, so the contrast rules above already
-cover them as text on `bg`.
+What error, warning, info and success look like. Their values are in
+`palette/ile-oyo.json` under each variant's `status`, read through
+`statusColors` in `scripts/lib/status.mjs` by every target that shows status
+(CSS, VS Code, JetBrains, Kate, Typora). They start from the accents and stay
+separate from them, so status can be clearer without changing code colors:
 
-| Role | Color | Seen as |
-| ---- | ----- | ------- |
-| error | red | errors, failed validation, Typora "caution" alerts |
-| warning | yellow | warnings, Typora "warning" alerts |
-| info | blue | info markers, Typora "note" alerts |
-| success | green | success, Typora "tip" alerts |
+| Status | Alẹ́ | Ọ̀sán | Seen as |
+| ------ | --- | ---- | ------- |
+| error | `#EC6C64` (= red) | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
+| warning | `#DAA520` (= yellow) | `#7A5601` (yellow, darker) | warnings, Typora "warning" alerts |
+| info | `#6E9DF5` (= blue) | `#35589D` (= blue) | info markers, Typora "note" alerts |
+| success | `#5DA44E` | `#246B11` | success, Typora "tip" alerts |
 
-Each role also has a tinted surface for banners, badges and alerts: the status
-color at 15% over `bg` (`statusColors` in `status.mjs`). It carries `fg` text
-(8.9:1 or more); the status color on it is for the border or icon (3:1 or
-more, WCAG 1.4.11), not for text, because the accents are tuned to 4.6:1 on
-`bg` and lose that on any tint. `tests/status.test.mjs` checks both, and that
-every target uses the same mapping.
+Success is a leaf green (OKLCH hue 140, chroma 0.14), not the olive code
+`green` (hue 117, chroma 0.074), which read too dull for "passed" or
+"running" (decided 2026-11-29; the candidates are in the private notes). Status
+colors are UI text as well as code text (status bars, panels), so like
+`ui.muted` they must pass on `bg`, `bg_dark` and `bg_darker`. That is why
+Ọ̀sán's warning and success are darker than a 4.6:1-on-`bg` color would be:
+same hue, lightness moved (warning also loses a little chroma to stay in
+sRGB).
 
-Àlàárì red is both the brand accent and the error color. Status uses it as-is
-for now; whether error needs its own red is an open design question.
+Each status also has a tinted surface for banners, badges and alerts: the
+status color at 15% over `bg`. It carries `fg` text (8.9:1 or more); the
+status color on it is for the border or icon (3:1 or more, WCAG 1.4.11), not
+for text. At 15% the success and warning tints look alike, so the border,
+title or icon has to say which is which. `tests/status.test.mjs` checks the
+tints and that every target uses the status colors.
+
+Àlàárì red stays the error color; actions use blue (VS Code, JetBrains,
+Arcane), so a primary button never looks like an error.
 
 ## Target: iTerm2
 
@@ -224,7 +237,7 @@ editor and active tab on `bg`; widgets, menus and notifications on
 | ---- | ----- |
 | Brand accent: active tab/panel/activity border, badges, progress, peek border | red (àlàárì) |
 | Buttons, links, info | blue |
-| Errors / warnings | red / yellow |
+| Errors / warnings / info | `status` error / warning / info |
 | Secondary text | `ui.muted` |
 | Selection, active list item | `selection` |
 | Git: modified, added/untracked, deleted, conflict, ignored | orange, green, red, pink, `comment` |
@@ -336,7 +349,7 @@ Each text style maps to a syntax role; KDE-only styles: Variable (shell and
 PHP `$variables`) and CommentVar use the parameter color, preprocessor and
 attributes orange (as in Xcode), escapes pink, regular expressions red,
 TODO/FIXME (Alert) bold red. Information, Warning and Error (and the warning and
-error marks) follow the status roles. Every color is opaque, because Qt reads alpha as
+error marks) use the status colors. Every color is opaque, because Qt reads alpha as
 `#AARRGGBB`: the current line, search, replace and bracket highlights are
 palette colors blended onto the background (`blend` in
 `scripts/lib/palette.mjs`), with the same strengths as the VS Code theme.
@@ -402,7 +415,10 @@ Arcane's Import theme dialog accepts: `id` `custom-ile-oyo` (set explicitly;
 Arcane would slug the accented name into hyphens), `name`, `description`, and
 `light` (Ọ̀sán) and `dark` (Alẹ́) palettes of the 33 shadcn-style tokens in
 Arcane's `THEME_TOKENS`. Arcane switches between them with its own light/dark
-mode. Primary, ring and the logo are àlàárì red; borders and inputs are the
+mode. Primary, the focus rings and the logo are blue, as in VS Code and the
+JetBrains IDE theme: with red primary buttons, actions and Arcane's own red
+destructive buttons looked alike (decided 2026-11-29). `sidebar-primary` stays
+àlàárì red, though Arcane's dashboard doesn't show it. Borders and inputs are the
 translucent `other.non_text`; syntax colors follow the syntax roles
 (operators share keyword pink). Every other color is opaque and from the
 palette; only `glass-shadow-color` is not (a black or ẹtù-tinted shadow).

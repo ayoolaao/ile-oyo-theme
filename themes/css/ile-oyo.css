@@ -23,12 +23,12 @@
   --ile-pink: #A12854;
   --ile-error: #A52A2A;
   --ile-error-bg: #E8CAB6;
-  --ile-warning: #876002;
-  --ile-warning-bg: #E4D2B0;
+  --ile-warning: #7A5601;
+  --ile-warning-bg: #E2D1AF;
   --ile-info: #35589D;
   --ile-info-bg: #D8D1C7;
-  --ile-success: #4B5320;
-  --ile-success-bg: #DBD0B4;
+  --ile-success: #246B11;
+  --ile-success-bg: #D5D4B2;
   --ile-ui-bg-darker: #E4D6BE;
   --ile-ui-bg-dark: #EEDDC2;
   --ile-ui-bg-light: #F3EDE4;
@@ -77,8 +77,8 @@
     --ile-warning-bg: #373D45;
     --ile-info: #6E9DF5;
     --ile-info-bg: #273C65;
-    --ile-success: #8F9964;
-    --ile-success-bg: #2B3B50;
+    --ile-success: #5DA44E;
+    --ile-success-bg: #243D4C;
     --ile-ui-bg-darker: #0F1F3C;
     --ile-ui-bg-dark: #152540;
     --ile-ui-bg-light: #253550;
@@ -127,8 +127,8 @@
   --ile-warning-bg: #373D45;
   --ile-info: #6E9DF5;
   --ile-info-bg: #273C65;
-  --ile-success: #8F9964;
-  --ile-success-bg: #2B3B50;
+  --ile-success: #5DA44E;
+  --ile-success-bg: #243D4C;
   --ile-ui-bg-darker: #0F1F3C;
   --ile-ui-bg-dark: #152540;
   --ile-ui-bg-light: #253550;

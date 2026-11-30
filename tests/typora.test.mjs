@@ -32,7 +32,7 @@ for (const [id, file] of Object.entries(FILES)) {
 
   test(`${id}: every color is a palette color or a palette blend`, () => {
     const allowed = new Set(Object.values(c));
-    const accents = new Set([...Object.values(v.palette), ...Object.values(v.ui)]);
+    const accents = new Set([...Object.values(v.palette), ...Object.values(v.status), ...Object.values(v.ui)]);
     for (const hex of Object.values(c)) assert.match(hex, /^#[0-9A-F]{6}$/, `${hex} must be opaque #RRGGBB`);
     for (const [hex] of text.matchAll(/#[0-9A-Fa-f]{3,8}\b/g)) {
       assert.ok(allowed.has(hex), `${hex} is not one of the theme's colors`);

@@ -19,7 +19,7 @@ const KNOWN = new Set([
 ]);
 
 const paletteColors = (v) =>
-  new Set([...Object.values(v.palette), ...Object.values(v.ui), ...Object.values(v.other)]);
+  new Set([...Object.values(v.palette), ...Object.values(v.status), ...Object.values(v.ui), ...Object.values(v.other)]);
 
 test('rgb: hex to 0–255 channels; rejects transparency', () => {
   assert.deepEqual(rgb('#1A2B4C'), [26, 43, 76]);

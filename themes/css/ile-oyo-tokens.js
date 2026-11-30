@@ -25,8 +25,8 @@ export const ale = {
     "warningBg": "#373D45",
     "info": "#6E9DF5",
     "infoBg": "#273C65",
-    "success": "#8F9964",
-    "successBg": "#2B3B50"
+    "success": "#5DA44E",
+    "successBg": "#243D4C"
   },
   ui: {
     "bgDarker": "#0F1F3C",
@@ -81,12 +81,12 @@ export const osan = {
   status: {
     "error": "#A52A2A",
     "errorBg": "#E8CAB6",
-    "warning": "#876002",
-    "warningBg": "#E4D2B0",
+    "warning": "#7A5601",
+    "warningBg": "#E2D1AF",
     "info": "#35589D",
     "infoBg": "#D8D1C7",
-    "success": "#4B5320",
-    "successBg": "#DBD0B4"
+    "success": "#246B11",
+    "successBg": "#D5D4B2"
   },
   ui: {
     "bgDarker": "#E4D6BE",
@@ -145,14 +145,5 @@ export const syntax = {
   "strong": "orange"
 };
 
-/** Status role → key in `colors`. */
-
-export const status = {
-  "error": "red",
-  "warning": "yellow",
-  "info": "blue",
-  "success": "green"
-};
-
-export default { ale, osan, syntax, status };
+export default { ale, osan, syntax };
 

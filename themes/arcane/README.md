@@ -23,15 +23,15 @@ mode:
 3. Drop in the file (or paste its contents), then pick **Ilé-Ọ̀yọ́**.
 
 Imported themes are saved to your Arcane account, so they follow you across
-browsers. Leave **Accent color** on its default to keep the theme's àlàárì
-red.
+browsers. Leave **Accent color** on its default to keep the theme's blue.
 
 ## What's in the theme
 
 - Every Arcane theme token: page, cards, popovers, sidebar, buttons, inputs,
   borders, focus rings, and the code-editor syntax colors.
-- Àlàárì red for primary buttons, the focus ring and the Arcane logo;
-  ẹtù-indigo surfaces in Alẹ́ and sányán beige in Ọ̀sán.
+- Blue for primary buttons, the focus ring and the Arcane logo, as in the VS
+  Code and JetBrains themes, so actions never look like Arcane's red delete
+  and prune buttons; ẹtù-indigo surfaces in Alẹ́ and sányán beige in Ọ̀sán.
 - Every text color reaches WCAG AA contrast (4.5:1) against the surface it
   sits on.
 

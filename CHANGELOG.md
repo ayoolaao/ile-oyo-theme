@@ -10,11 +10,20 @@ theme looks is a minor version; a fix that doesn't is a patch.
   (`themes/arcane/`, `ile-oyo-arcane.json` in releases) with Ọ̀sán as light
   mode and Alẹ́ as dark, with screenshots. Import it under Settings →
   Appearance → Application Theme.
-- **Status colors**: error, warning, info and success are now named roles
-  (red, yellow, blue, green) shared by every theme. **CSS** adds
-  `--ile-error`, `--ile-warning`, `--ile-info`, `--ile-success` and a tinted
-  surface for each (`--ile-error-bg`, …), with the same in Sass and in the JS
-  tokens (`ale.status`, `osan.status`, `status`).
+- **Status colors**: error, warning, info and success are their own colors
+  in the palette, used by every theme. Success is a clearer leaf green
+  (Alẹ́ `#5DA44E`, Ọ̀sán `#246B11`) instead of the olive code green; Ọ̀sán's
+  warning is a little darker (`#7A5601`) so it stays readable on the darker UI
+  panels. Code colors don't change. **CSS** adds `--ile-error`,
+  `--ile-warning`, `--ile-info`, `--ile-success` and a tinted surface for each
+  (`--ile-error-bg`, …), with the same in Sass and in the JS tokens
+  (`ale.status`, `osan.status`, type `StatusRole`).
+- **Arcane**: primary buttons, focus rings and the logo are blue instead of
+  àlàárì red, so actions no longer look like Arcane's red delete and prune
+  buttons. Screenshots retaken.
+- **VS Code, JetBrains, Kate, Typora** (Ọ̀sán): warnings use the darker
+  warning color. **JetBrains IDE theme and Typora**: success (and Typora's
+  "tip" alerts) use the new green.
 - **Kate**: warnings (the Warning style and warning marks) are yellow instead
   of orange, to match the other themes.
 

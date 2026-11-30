@@ -1,10 +1,10 @@
-// Status roles (scripts/lib/status.mjs): every target shows error, warning,
-// info and success in the same palette color, and the tinted surfaces keep
-// their text readable.
+// Status colors (palette `status`, scripts/lib/status.mjs): every target shows
+// error, warning, info and success in the palette's status colors, and the
+// tinted surfaces keep their text readable.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPalette, contrast, MIN } from '../scripts/lib/palette.mjs';
-import { STATUS, statusColors } from '../scripts/lib/status.mjs';
+import { STATUS_ROLES, statusColors } from '../scripts/lib/status.mjs';
 import { workbench } from '../scripts/targets/vscode.mjs';
 import { namedColors } from '../scripts/targets/jetbrains-theme.mjs';
 import { attributes } from '../scripts/targets/jetbrains.mjs';
@@ -14,24 +14,22 @@ import typora, { FILES as TYPORA_FILES } from '../scripts/targets/typora.mjs';
 const palette = loadPalette();
 const NON_TEXT = 3; // WCAG 2.1 1.4.11, borders and icons
 
-test('every status role points at a palette accent', () => {
-  for (const [role, key] of Object.entries(STATUS)) {
-    assert.ok(key in palette.variants.ale.palette, `${role} → ${key}`);
-  }
+test('every variant defines every status color', () => {
+  for (const v of Object.values(palette.variants)) assert.deepEqual(Object.keys(v.status), STATUS_ROLES);
 });
 
 for (const [id, v] of Object.entries(palette.variants)) {
   const s = statusColors(v);
-  const status = (role) => v.palette[STATUS[role]];
+  const status = (role) => v.status[role];
 
   test(`${id}: status colors pass 4.5:1 on bg`, () => {
-    for (const role of Object.keys(STATUS)) {
+    for (const role of STATUS_ROLES) {
       assert.ok(contrast(s[role], v.palette.bg) >= MIN, role);
     }
   });
 
   test(`${id}: tinted status surfaces keep fg at 4.5:1 and the status color at 3:1`, () => {
-    for (const role of Object.keys(STATUS)) {
+    for (const role of STATUS_ROLES) {
       const bg = s[`${role}Bg`];
       const fg = contrast(v.palette.fg, bg);
       const mark = contrast(s[role], bg);
