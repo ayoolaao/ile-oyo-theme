@@ -21,6 +21,12 @@
         "purple": "#BA83A5",
         "pink": "#E86A8F"
       },
+      "status": {
+        "error": "#EC6C64",
+        "warning": "#DAA520",
+        "info": "#6E9DF5",
+        "success": "#5DA44E"
+      },
       "ui": {
         "bg_darker": "#0F1F3C",
         "bg_dark": "#152540",
@@ -70,6 +76,12 @@
         "blue": "#35589D",
         "purple": "#6B3A5A",
         "pink": "#A12854"
+      },
+      "status": {
+        "error": "#A52A2A",
+        "warning": "#7A5601",
+        "info": "#35589D",
+        "success": "#246B11"
       },
       "ui": {
         "bg_darker": "#E4D6BE",

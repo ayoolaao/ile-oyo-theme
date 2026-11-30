@@ -136,7 +136,7 @@ export const TEXT_PAIRS = [
     'control-bg', 'selection-bg-active', 'selection-bg-hovered', 'tab-selected-bg-active', 'search-match-bg']
     .map((bg) => ['text-default', bg]),
   ...['tool-window-bg', 'dialog-bg', 'main-window-bg', 'popup-bg']
-    .flatMap((bg) => ['text-muted', 'text-link', 'text-error', 'text-success'].map((t) => [t, bg])),
+    .flatMap((bg) => ['text-muted', 'text-link', 'text-error', 'text-warning', 'text-success'].map((t) => [t, bg])),
   ['text-over-accent', 'accent-brand-bg'],
   ['text-over-accent', 'accent-error-bg'],
   ['text-over-accent', 'accent-success-bg'],

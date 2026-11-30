@@ -23,7 +23,7 @@ const THEME_TOKENS = [
 const OUTSIDE_PALETTE = new Set(['glass-shadow-color']);
 
 const paletteColors = (v) =>
-  new Set([...Object.values(v.palette), ...Object.values(v.ui), ...Object.values(v.other)]);
+  new Set([...Object.values(v.palette), ...Object.values(v.status), ...Object.values(v.ui), ...Object.values(v.other)]);
 
 const committed = JSON.parse(readFileSync(join(ROOT, DIR, FILE), 'utf8'));
 

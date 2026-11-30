@@ -54,7 +54,7 @@ for (const [id, file] of Object.entries(FILES)) {
   // On the background only, like every target. On the current-line highlight
   // most accents are ~3.8:1; that's a palette question (notes: open questions).
   test(`${id}: text colors are palette colors and reach ${MIN}:1 on the background`, () => {
-    const accents = new Set(Object.values(v.palette));
+    const accents = new Set([...Object.values(v.palette), ...Object.values(v.status)]);
     for (const [name, s] of Object.entries(styles)) {
       const c = s['text-color'];
       assert.ok(accents.has(c), `${name} ${c} is not a palette color`);

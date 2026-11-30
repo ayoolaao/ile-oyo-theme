@@ -95,12 +95,12 @@ code, tt, kbd {
 kbd { border: 1px solid #253550; box-shadow: inset 0 -1px 0 #253550; }
 #write pre.md-meta-block { background: #152540; color: #8994AA; border-radius: 6px; }
 .md-alert-text-note { color: #6E9DF5; }
-.md-alert-text-tip { color: #8F9964; }
+.md-alert-text-tip { color: #5DA44E; }
 .md-alert-text-important { color: #BA83A5; }
 .md-alert-text-warning { color: #DAA520; }
 .md-alert-text-caution { color: #EC6C64; }
 .md-alert-note { border-left-color: #6E9DF5; }
-.md-alert-tip { border-left-color: #8F9964; }
+.md-alert-tip { border-left-color: #5DA44E; }
 .md-alert-important { border-left-color: #BA83A5; }
 .md-alert-warning { border-left-color: #DAA520; }
 .md-alert-caution { border-left-color: #EC6C64; }

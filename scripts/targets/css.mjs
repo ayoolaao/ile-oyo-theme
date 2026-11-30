@@ -3,7 +3,7 @@
 // the palette; the highlighting rules only reference CSS variables, so code
 // blocks follow whichever variant (Alẹ́ / Ọ̀sán) is active.
 import { SYNTAX } from '../lib/syntax.mjs';
-import { STATUS, statusColors } from '../lib/status.mjs';
+import { STATUS_ROLES, statusColors } from '../lib/status.mjs';
 
 const OUT = 'themes/css';
 const ATTR = 'data-ile-theme';
@@ -172,10 +172,7 @@ function jsTokens(palette) {
     `/** Syntax role → key in \`colors\`. */`,
     `export const syntax = ${JSON.stringify(SYNTAX, null, 2)};`,
     '',
-    `/** Status role → key in \`colors\`. */`,
-    `export const status = ${JSON.stringify(STATUS, null, 2)};`,
-    '',
-    `export default { ${Object.keys(palette.variants).join(', ')}, syntax, status };`,
+    `export default { ${Object.keys(palette.variants).join(', ')}, syntax };`,
     '',
   ].join('\n\n').replace(/\n\n\n+/g, '\n\n');
 }
@@ -190,7 +187,7 @@ export interface IleOyoVariant {
   colors: {
 ${keys(v.palette)}
   };
-  /** Status colors (aliases of \`colors\`) and their tinted surfaces. Put fg
+  /** Status colors and their tinted surfaces. Put fg
    * text on a *Bg surface; the status color is for its border or icon. */
   status: {
 ${keys(statusColors(v))}
@@ -206,12 +203,11 @@ ${keys(v.other, camel)}
 }
 
 export type SyntaxRole = ${Object.keys(SYNTAX).map((k) => `'${k}'`).join(' | ')};
-export type StatusRole = ${Object.keys(STATUS).map((k) => `'${k}'`).join(' | ')};
+export type StatusRole = ${STATUS_ROLES.map((k) => `'${k}'`).join(' | ')};
 
 ${Object.keys(palette.variants).map((id) => `export declare const ${id}: IleOyoVariant;`).join('\n')}
 export declare const syntax: Record<SyntaxRole, keyof IleOyoVariant['colors']>;
-export declare const status: Record<StatusRole, keyof IleOyoVariant['colors']>;
-declare const _default: { ${Object.keys(palette.variants).map((id) => `${id}: IleOyoVariant`).join('; ')}; syntax: typeof syntax; status: typeof status };
+declare const _default: { ${Object.keys(palette.variants).map((id) => `${id}: IleOyoVariant`).join('; ')}; syntax: typeof syntax };
 export default _default;
 `;
 }
@@ -220,9 +216,6 @@ export default function css(palette) {
   // Every syntax role must point at a real palette key.
   for (const [role, key] of Object.entries(SYNTAX)) {
     if (!(key in palette.variants.ale.palette)) throw new Error(`css: syntax role "${role}" uses unknown token "${key}"`);
-  }
-  for (const [role, key] of Object.entries(STATUS)) {
-    if (!(key in palette.variants.ale.palette)) throw new Error(`css: status role "${role}" uses unknown token "${key}"`);
   }
   return [
     { path: `${OUT}/ile-oyo.css`, contents: variablesCss(palette) },

@@ -72,7 +72,7 @@ for (const [id, file] of Object.entries(FILES)) {
     const all = [...Object.values(colors), ...Object.values(attrs).flatMap((a) => Object.values(a))]
       .filter((x) => typeof x === 'string');
     for (const h of all) assert.match(h, /^#[0-9A-F]{6}$/, h);
-    const known = new Set([...Object.values(v.palette), ...Object.values(v.ui), ...Object.values(v.ansi)]);
+    const known = new Set([...Object.values(v.palette), ...Object.values(v.status), ...Object.values(v.ui), ...Object.values(v.ansi)]);
     const blends = all.filter((h) => !known.has(h));
     // Only highlight backgrounds are blends.
     const blendKeys = new Set([

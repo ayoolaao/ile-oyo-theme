@@ -23,7 +23,7 @@ const KNOWN = new Set([
 
 // Every color the palette defines for a variant, in any group.
 const paletteColors = (v) =>
-  new Set([...Object.values(v.palette), ...Object.values(v.ui), ...Object.values(v.other)]);
+  new Set([...Object.values(v.palette), ...Object.values(v.status), ...Object.values(v.ui), ...Object.values(v.other)]);
 
 const committed = JSON.parse(readFileSync(join(ROOT, DIR, 'manifest.json'), 'utf8'));
 

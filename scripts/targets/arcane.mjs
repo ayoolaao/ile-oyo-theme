@@ -5,7 +5,10 @@
 // Tokens are shadcn-style CSS variables (THEME_TOKENS in Arcane's
 // frontend/src/lib/types/ui/theme.ts). Surfaces match the other targets:
 // sidebar on ui.bg_dark, cards and popovers on the lighter UI step, borders
-// as the palette's translucent non_text overlay, and àlàárì red as primary.
+// as the palette's translucent non_text overlay. Blue for actions (primary
+// buttons, focus rings), as in VS Code and the JetBrains IDE theme, so a
+// primary button never looks like the red of an error or delete; àlàárì red
+// stays as the brand in the sidebar (sidebar-primary).
 //
 // Surfaces are opaque. Arcane's built-in themes give cards and the sidebar some
 // alpha, but its components already add their own (bg-card/NN), and over a
@@ -47,7 +50,7 @@ export function tokens(v) {
     'card-foreground': p.fg,
     popover: u.float,
     'popover-foreground': p.fg,
-    primary: p.red,
+    primary: p.blue,
     'primary-foreground': onPrimary,
     secondary: secondary,
     'secondary-foreground': p.fg,
@@ -57,7 +60,7 @@ export function tokens(v) {
     'accent-foreground': p.fg,
     border: v.other.non_text,
     input: v.other.non_text,
-    ring: p.red,
+    ring: p.blue,
     sidebar: sidebar,
     'sidebar-foreground': p.fg,
     'sidebar-primary': p.red,
@@ -65,7 +68,7 @@ export function tokens(v) {
     'sidebar-accent': p.selection,
     'sidebar-accent-foreground': p.fg,
     'sidebar-border': v.other.non_text,
-    'sidebar-ring': p.red,
+    'sidebar-ring': p.blue,
     surface: u.bg_darker,
     'glass-shadow-color': SHADOW[v.mode],
     'syntax-comment': syntax('comment'),

@@ -8,13 +8,13 @@
 // highlights are blended onto the background, like the VS Code theme's.
 import { blend } from '../lib/palette.mjs';
 import { SYNTAX, STYLE } from '../lib/syntax.mjs';
-import { STATUS, statusColors } from '../lib/status.mjs';
+import { statusColors } from '../lib/status.mjs';
 
 export const DIR = 'themes/kate';
 export const FILES = { ale: 'ile-oyo-ale.theme', osan: 'ile-oyo-osan.theme' };
 
-// KDE text style → syntax role (scripts/lib/syntax.mjs), or '=<palette key>'
-// for a color with no role. Extra styling is in STYLES below.
+// KDE text style → syntax role (scripts/lib/syntax.mjs), '=<palette key>'
+// for a color with no role, or 'status.<role>' for a status color. Extra styling is in STYLES below.
 export const STYLE_MAP = {
   Normal: 'variable',
   Keyword: 'keyword',
@@ -42,10 +42,10 @@ export const STYLE_MAP = {
   Annotation: 'comment', // @param in doc comments (bold, below)
   CommentVar: 'parameter', // the name after @param
   RegionMarker: '=purple',
-  Information: `=${STATUS.info}`,
-  Warning: `=${STATUS.warning}`,
+  Information: 'status.info',
+  Warning: 'status.warning',
   Alert: '=red', // TODO, FIXME
-  Error: `=${STATUS.error}`,
+  Error: 'status.error',
   Others: 'property',
 };
 
@@ -58,6 +58,7 @@ const EXTRA = {
 
 export function colorFor(v, style) {
   const ref = STYLE_MAP[style];
+  if (ref.startsWith('status.')) return v.status[ref.slice('status.'.length)];
   return v.palette[ref.startsWith('=') ? ref.slice(1) : SYNTAX[ref]];
 }
 
