@@ -66,6 +66,7 @@ scripts/targets/<name>.mjs     one generator per app; returns [{ path, contents 
 scripts/release.mjs            npm run release:dist: every release file into dist/
 scripts/preview.mjs            npm run preview (local HTML, git-ignored preview/)
 scripts/icon.mjs               npm run icon: renders assets/icon/icon.svg to the VS Code and Chrome icons
+scripts/store-images.mjs       npm run store:images: Chrome Web Store screenshots and promo tiles (assets/store/chrome/)
 
 scripts/screenshot-vscode.mjs  npm run screenshot:vscode (real VS Code; sample in scripts/screenshot/sample/)
 scripts/screenshot-iterm.sh    npm run screenshot:iterm (real iTerm2, temporary dynamic profiles)
@@ -322,6 +323,11 @@ a `.theme.json` plus the editor scheme as `.xml` (the same as the `.icls`),
 which the theme names in `editorScheme`. No Gradle: `scripts/release.mjs`
 zips the folder into `ile-oyo-jetbrains-<version>.jar`. `since-build` is 253
 (2025.3), the first release with Islands.
+
+`plugin.xml` also carries the JetBrains Marketplace text: `<description>` (the
+store page) and `<change-notes>` for this version, made from the CHANGELOG
+entry for the palette version, keeping only the bullets that mention
+JetBrains. So a CHANGELOG edit to the current entry needs `npm run build`.
 
 Each theme's `parentTheme` is Islands Dark or Islands Light, and `colors`
 redefines Islands' named colors by role (`text-*`, `editor-bg`,
