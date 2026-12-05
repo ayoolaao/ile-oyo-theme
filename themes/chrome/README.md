@@ -47,4 +47,6 @@ to default**.
 `palette/ile-oyo.json` by `npm run build`; the icons by `npm run icon`. Don't
 edit them by hand; change the palette and rebuild.
 `npm run screenshot:chrome` retakes both screenshots in a separate Chrome with
-a throwaway profile.
+a throwaway profile. `npm run store:images` then makes the Chrome Web Store
+images from them: 1280×800 screenshots and 440×280 promo tiles in
+`assets/store/chrome/`.

@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
     "icon": "node scripts/icon.mjs",
+    "store:images": "node scripts/store-images.mjs",
     "screenshot:vscode": "node scripts/screenshot-vscode.mjs",
     "screenshot:iterm": "bash scripts/screenshot-iterm.sh",
     "screenshot:jetbrains": "bash scripts/screenshot-jetbrains.sh",
