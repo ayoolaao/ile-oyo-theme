@@ -4,11 +4,30 @@
   <version>0.2.0</version>
   <vendor url="https://github.com/ayoolaao/ile-oyo-theme">jazzykid</vendor>
   <description><![CDATA[
-    <p>Ilé-Ọ̀yọ́: Alẹ́ (evening, dark) and Ọ̀sán (afternoon, light),
-    colors from Ọ̀yọ́ aṣọ-òkè. Themes the whole IDE and the editor.</p>
-    <p>Choose <b>Ilé-Ọ̀yọ́ Alẹ́</b> or <b>Ilé-Ọ̀yọ́ Ọ̀sán</b> in
-    Settings → Appearance &amp; Behavior → Appearance → Theme.</p>
+    <p><b>Ilé-Ọ̀yọ́</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
+    aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́, the historic Yoruba city and
+    empire: the deep indigo of ẹtù, the warm beige of sányán and the crimson
+    of àlàárì.</p>
+    <p>Two themes for the whole IDE, each with its matching editor color scheme:</p>
+    <ul>
+      <li><b>Ilé-Ọ̀yọ́ Alẹ́</b> (evening): dark, on an indigo ground</li>
+      <li><b>Ilé-Ọ̀yọ́ Ọ̀sán</b> (afternoon): light, on a warm beige ground</li>
+    </ul>
+    <p>Built on the Islands look. Only the colors change: window, tool windows,
+    tabs, menus, popups, controls, the editor and the console. Syntax colors
+    and UI text meet WCAG AA contrast (4.5:1).</p>
+    <p>Choose a theme in Settings → Appearance &amp; Behavior → Appearance → Theme.
+    Requires 2025.3 or later.</p>
+    <p>Also for VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web: <a href="https://github.com/ayoolaao/ile-oyo-theme">github.com/ayoolaao/ile-oyo-theme</a>.</p>
   ]]></description>
+  <change-notes><![CDATA[
+    <p><b>0.2.0</b></p>
+    <ul>
+      <li><b>JetBrains IDEs</b>: Alẹ́ and Ọ̀sán editor color schemes (<code>.icls</code>, <code>themes/jetbrains/</code>) for IntelliJ IDEA, PyCharm, WebStorm and the rest, with screenshots.</li>
+      <li><b>JetBrains IDE theme</b>: a theme plugin (<code>themes/jetbrains/plugin/</code>, <code>ile-oyo-jetbrains-&lt;version>.jar</code> in releases) that colors the whole IDE (window, tool windows, tabs, menus, popups, controls) as well as the editor, built on the Islands look, for 2025.3 and later, with screenshots.</li>
+    </ul>
+    <p>All changes: <a href="https://github.com/ayoolaao/ile-oyo-theme/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+  ]]></change-notes>
   <idea-version since-build="253" />
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">

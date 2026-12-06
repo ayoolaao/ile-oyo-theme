@@ -26,6 +26,10 @@ theme looks is a minor version; a fix that doesn't is a patch.
   "tip" alerts) use the new green.
 - **Kate**: warnings (the Warning style and warning marks) are yellow instead
   of orange, to match the other themes.
+- **JetBrains IDE theme**: a full description and per-version change notes in
+  the plugin, for its JetBrains Marketplace page.
+- **Chrome**: Chrome Web Store screenshots and promo tiles
+  (`assets/store/chrome/`, `npm run store:images`).
 
 ## 0.2.0 (2026-11-19)
 

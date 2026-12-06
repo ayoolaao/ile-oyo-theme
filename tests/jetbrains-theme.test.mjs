@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, MIN, loadPalette, contrast } from '../scripts/lib/palette.mjs';
-import { DIR, PARENT, TEXT_PAIRS, namedColors, pluginXml, providerId, themeJson, uiOverrides } from '../scripts/targets/jetbrains-theme.mjs';
+import { DIR, PARENT, TEXT_PAIRS, changeNotes, namedColors, pluginXml, providerId, themeJson, uiOverrides } from '../scripts/targets/jetbrains-theme.mjs';
 import { scheme } from '../scripts/targets/jetbrains.mjs';
 import { DATA, extract, findResourcesJar } from '../scripts/vendor-islands.mjs';
 
@@ -22,6 +22,27 @@ test('plugin.xml declares one theme provider per variant', () => {
   for (const [id, base] of Object.entries(FILE)) {
     assert.ok(xml.includes(`id="${providerId(id)}" path="/themes/${base}.theme.json"`), id);
   }
+});
+
+test('change notes keep only the JetBrains bullets of the version, as HTML', () => {
+  const log = [
+    '## Unreleased', '', '- next', '',
+    '## 1.2.0 (2026-01-02)', '', 'Intro paragraph.', '',
+    '- **Arcane**: blue `primary`.',
+    '- **VS Code, JetBrains**: warnings use the',
+    '  darker color <here>.',
+    '- **JetBrains IDE theme**: see [docs](https://x.test/a).',
+    '', '## 1.1.0 (2026-01-01)', '', '- **JetBrains**: old', '',
+  ].join('\n');
+  const html = changeNotes(log, '1.2.0');
+  assert.ok(html.includes('<li><b>VS Code, JetBrains</b>: warnings use the darker color &lt;here>.</li>'), html);
+  assert.ok(html.includes('<li><b>JetBrains IDE theme</b>: see <a href="https://x.test/a">docs</a>.</li>'), html);
+  assert.ok(!html.includes('Arcane') && !html.includes('old') && !html.includes('Intro'), html);
+  assert.match(changeNotes('## 1.0.0 (2026-01-01)\n\n- **Kate**: x\n', '1.0.0'), /No changes to the JetBrains theme/);
+});
+
+test('plugin.xml store text has no CDATA terminator', () => {
+  assert.ok(!pluginXml(palette).replace(/\]\]><\/(description|change-notes)>/g, '').includes(']]>'));
 });
 
 for (const [id, base] of Object.entries(FILE)) {

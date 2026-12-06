@@ -16,7 +16,9 @@
 // scripts/vendor-islands.mjs). Only colors change; shapes, spacing and icons
 // stay JetBrains'.
 import { readFileSync } from 'node:fs';
-import { blend } from '../lib/palette.mjs';
+import { join } from 'node:path';
+import { changelogSection } from '../lib/changelog.mjs';
+import { ROOT, blend } from '../lib/palette.mjs';
 import { statusColors } from '../lib/status.mjs';
 import { FILES as SCHEME_FILES, scheme } from './jetbrains.mjs';
 
@@ -199,8 +201,60 @@ export function themeJson(palette, id) {
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export function pluginXml(palette) {
+// Store text: the JetBrains Marketplace page shows <description> and, per
+// version, <change-notes>. Both are HTML inside CDATA.
+const REPO = 'https://github.com/ayoolaao/ile-oyo-theme';
+const ALSO = 'VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web';
+
+/** Inline CHANGELOG Markdown (bold, code, links) → HTML. */
+function inlineHtml(md) {
+  return escape(md)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+/**
+ * Change notes for this version: the CHANGELOG entry's bullets that mention
+ * JetBrains (the rest are about other apps), as HTML.
+ */
+export function changeNotes(changelog, version) {
+  const bullets = [];
+  for (const line of changelogSection(changelog, version).split('\n')) {
+    if (line.startsWith('- ')) bullets.push(line.slice(2));
+    else if (bullets.length && /^\s+\S/.test(line)) bullets[bullets.length - 1] += ' ' + line.trim();
+    else if (line.trim()) bullets.push(null); // a paragraph ends the list item before it
+  }
+  const items = bullets.filter((b) => b && b.includes('JetBrains'));
+  const list = items.length
+    ? `<ul>\n${items.map((b) => `      <li>${inlineHtml(b)}</li>`).join('\n')}\n    </ul>`
+    : '<p>No changes to the JetBrains theme in this version.</p>';
+  return `    <p><b>${version}</b></p>
+    ${list}
+    <p>All changes: <a href="${REPO}/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>`;
+}
+
+export function description(palette) {
   const { ale, osan } = palette.variants;
+  const n = palette.name;
+  return `    <p><b>${n}</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
+    aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́, the historic Yoruba city and
+    empire: the deep indigo of ẹtù, the warm beige of sányán and the crimson
+    of àlàárì.</p>
+    <p>Two themes for the whole IDE, each with its matching editor color scheme:</p>
+    <ul>
+      <li><b>${n} ${ale.name}</b> (${ale.meaning}): dark, on an indigo ground</li>
+      <li><b>${n} ${osan.name}</b> (${osan.meaning}): light, on a warm beige ground</li>
+    </ul>
+    <p>Built on the Islands look. Only the colors change: window, tool windows,
+    tabs, menus, popups, controls, the editor and the console. Syntax colors
+    and UI text meet WCAG AA contrast (4.5:1).</p>
+    <p>Choose a theme in Settings → Appearance &amp; Behavior → Appearance → Theme.
+    Requires 2025.3 or later.</p>
+    <p>Also for ${ALSO}: <a href="${REPO}">github.com/ayoolaao/ile-oyo-theme</a>.</p>`;
+}
+
+export function pluginXml(palette, changelog = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8')) {
   const providers = ['ale', 'osan']
     // targetUi: listed with the Islands themes, as JetBrains' own are.
     .map((id) => `    <themeProvider id="${providerId(id)}" path="/themes/${base(id)}.theme.json" targetUi="islands" />`)
@@ -209,13 +263,13 @@ export function pluginXml(palette) {
   <id>${PLUGIN_ID}</id>
   <name>${escape(palette.name)}</name>
   <version>${palette.version}</version>
-  <vendor url="https://github.com/ayoolaao/ile-oyo-theme">jazzykid</vendor>
+  <vendor url="${REPO}">jazzykid</vendor>
   <description><![CDATA[
-    <p>${palette.name}: ${ale.name} (${ale.meaning}, dark) and ${osan.name} (${osan.meaning}, light),
-    colors from Ọ̀yọ́ aṣọ-òkè. Themes the whole IDE and the editor.</p>
-    <p>Choose <b>${palette.name} ${ale.name}</b> or <b>${palette.name} ${osan.name}</b> in
-    Settings → Appearance &amp; Behavior → Appearance → Theme.</p>
+${description(palette)}
   ]]></description>
+  <change-notes><![CDATA[
+${changeNotes(changelog, palette.version)}
+  ]]></change-notes>
   <idea-version since-build="${SINCE_BUILD}" />
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
