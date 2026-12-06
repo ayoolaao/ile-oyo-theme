@@ -39,7 +39,7 @@ Avoid attributing the palette to *adire*: it is associated with Abẹ́òkúta, 
 | VS Code | `themes/vscode/` | `vscode.mjs` | two themes in one extension | Marketplace `jazzykid.ile-oyo-theme`, GitHub Releases |
 | Xcode | `themes/xcode/` | `xcode.mjs` | one `.xccolortheme` each | GitHub Releases |
 | Firefox | `themes/firefox/` | `firefox.mjs` | one theme, switches with the system | addons.mozilla.org (coming), GitHub Releases |
-| Chrome | `themes/chrome/` | `chrome.mjs` | one theme extension each | Chrome Web Store (coming), GitHub Releases |
+| Chrome | `themes/chrome/` | `chrome.mjs` | one theme extension each | Chrome Web Store (items `megdpgmgcpemjlpblgipchjjhmepmahp`, `pphaaicagihjojehmboaeejbjifclpmh`), GitHub Releases |
 | JetBrains | `themes/jetbrains/` | `jetbrains.mjs` | one `.icls` editor scheme each | GitHub Releases |
 | JetBrains IDE theme | `themes/jetbrains/plugin/` | `jetbrains-theme.mjs` | two themes in one plugin (`.jar`) | GitHub Releases (Marketplace later) |
 | Kate | `themes/kate/` | `kate.mjs` | one `.theme` each | GitHub Releases |
