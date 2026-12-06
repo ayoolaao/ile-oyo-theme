@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.jazzykid.ile-oyo-theme</id>
   <name>Ilé-Ọ̀yọ́</name>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
   <vendor url="https://github.com/ayoolaao/ile-oyo-theme">jazzykid</vendor>
   <description><![CDATA[
     <p><b>Ilé-Ọ̀yọ́</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
@@ -21,11 +21,8 @@
     <p>Also for VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web: <a href="https://github.com/ayoolaao/ile-oyo-theme">github.com/ayoolaao/ile-oyo-theme</a>.</p>
   ]]></description>
   <change-notes><![CDATA[
-    <p><b>0.3.0</b></p>
-    <ul>
-      <li><b>VS Code, JetBrains, Kate, Typora</b> (Ọ̀sán): warnings use the darker warning color. <b>JetBrains IDE theme and Typora</b>: success (and Typora's "tip" alerts) use the new green.</li>
-      <li><b>JetBrains IDE theme</b>: a full description and per-version change notes in the plugin, for its JetBrains Marketplace page.</li>
-    </ul>
+    <p><b>0.3.1</b></p>
+    <p>No changes to the JetBrains theme in this version.</p>
     <p>All changes: <a href="https://github.com/ayoolaao/ile-oyo-theme/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
   ]]></change-notes>
   <idea-version since-build="253" />
