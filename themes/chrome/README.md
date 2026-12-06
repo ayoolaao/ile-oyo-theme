@@ -19,9 +19,15 @@ such as Microsoft Edge and Brave.
 
 ## Install
 
-From the Chrome Web Store: coming soon.
+From the Chrome Web Store:
 
-To use it before then, load it unpacked:
+- [Ilé-Ọ̀yọ́ Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp) (dark)
+- [Ilé-Ọ̀yọ́ Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh) (light)
+
+Click **Add to Chrome**. Chrome themes can't switch with your system setting,
+so pick one; installing the other replaces it.
+
+Or load it unpacked, for example to try a version before it reaches the store:
 
 1. Get the theme: unzip `ile-oyo-chrome-ale-<version>.zip` or
    `ile-oyo-chrome-osan-<version>.zip` from

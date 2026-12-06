@@ -16,6 +16,8 @@ theme looks is a minor version; a fix that doesn't is a patch.
   `#FA7B9F`); Ọ̀sán's comment (`#4B5A7A`) and yellow (`#765400`) are a little
   darker. Hues don't change. Terminal colors 1–7 (Alẹ́) and 3 and 8 (Ọ̀sán)
   follow. Status colors don't change.
+- **Chrome**: both themes are on the Chrome Web Store
+  ([Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp), [Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh)).
 - **Chrome, Firefox, JetBrains**: the release workflow now publishes new
   versions to the Chrome Web Store, addons.mozilla.org and the JetBrains
   Marketplace (`scripts/publish-store.mjs`), signing the JetBrains plugin.
