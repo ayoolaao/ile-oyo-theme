@@ -4,6 +4,14 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
+## 0.3.1 (2026-12-05)
+
+No color changes.
+
+- **Firefox**: the add-on ID is now `ile-oyo@jazzykid.com`, for its
+  addons.mozilla.org listing (the old ID was used by a deleted draft there,
+  and AMO never reuses an ID). The theme itself doesn't change.
+
 ## 0.3.0 (2026-12-05)
 
 Status colors, the Arcane theme, and store listing material.

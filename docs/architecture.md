@@ -270,7 +270,7 @@ bold, as in Xcode.
 ## Target: Firefox
 
 One static theme extension in `themes/firefox/` (`scripts/targets/firefox.mjs`),
-Manifest V3, ID `ile-oyo-theme@jazzykid.com`. `theme` is Ọ̀sán and
+Manifest V3, ID `ile-oyo@jazzykid.com` (the first ID, `ile-oyo-theme@jazzykid.com`, was used by a deleted AMO draft, and AMO never reuses one). `theme` is Ọ̀sán and
 `dark_theme` is Alẹ́; Firefox switches between them with its light/dark color
 scheme. Surfaces follow the VS Code theme: frame `ui.bg_darker`, selected tab
 and toolbar `bg` with a red tab line, inactive tab text `ui.muted`, fields like
@@ -459,7 +459,7 @@ itself has no dependencies. The root `package.json` is private
 | ------- | ------ | ---- | -------- |
 | VS Code extension | `themes/vscode` | `jazzykid.ile-oyo-theme` | manifest, README, both themes, icon, LICENSE, NOTICE |
 | npm | `themes/css` | `ile-oyo-theme` | CSS, highlight CSS, Sass, JS tokens + types; ES module only. Subpaths: `/css`, `/highlight.css`, `/scss` |
-| Firefox add-on | `themes/firefox` | `ile-oyo-theme@jazzykid.com` | manifest (both variants), README, LICENSE, NOTICE |
+| Firefox add-on | `themes/firefox` | `ile-oyo@jazzykid.com` | manifest (both variants), README, LICENSE, NOTICE |
 | Chrome themes | `themes/chrome/{ale,osan}` | Ilé-Ọ̀yọ́ Alẹ́, Ilé-Ọ̀yọ́ Ọ̀sán | manifest, icon, LICENSE, NOTICE |
 
 Every package's version (and the Firefox and Chrome manifests') must equal
