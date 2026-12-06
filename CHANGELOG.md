@@ -16,6 +16,12 @@ theme looks is a minor version; a fix that doesn't is a patch.
   `#FA7B9F`); Ọ̀sán's comment (`#4B5A7A`) and yellow (`#765400`) are a little
   darker. Hues don't change. Terminal colors 1–7 (Alẹ́) and 3 and 8 (Ọ̀sán)
   follow. Status colors don't change.
+- **Status colors are safe as text on their own tints**: every status color
+  now reaches 4.5:1 on its tinted surface (for chips like "Paid" or
+  "Ready"), not only on the background; reported by JazzyLounge. Alẹ́'s error
+  (`#FF8177`), info (`#7BABFF`) and success (`#72BA63`) are lighter; Ọ̀sán's
+  warning (`#765300`) and success (`#1F6609`) a little darker. A palette rule
+  keeps it so.
 - **Xcode 27**: native `.xcworkspacecolortheme` themes, in releases too.
   Xcode 27 converts an imported `.xccolortheme` and makes it lighter (Alẹ́'s
   background and every code color); these files keep the palette's exact

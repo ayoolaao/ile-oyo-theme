@@ -18,8 +18,8 @@ export interface IleOyoVariant {
     purple: string;
     pink: string;
   };
-  /** Status colors and their tinted surfaces. Put fg
-   * text on a *Bg surface; the status color is for its border or icon. */
+  /** Status colors and their tinted surfaces. Each status color is text-safe
+   * (4.5:1) on bg and on its own *Bg surface; fg text works on *Bg too. */
   status: {
     error: string;
     errorBg: string;

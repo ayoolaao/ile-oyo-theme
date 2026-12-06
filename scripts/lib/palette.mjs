@@ -7,6 +7,8 @@ export const MIN = 4.5; // WCAG 2.1 AA, normal text
 export const MIN_SELECTION = 1.5; // selection must stand out from bg
 export const ACCENTS = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink'];
 export const STATUS_ROLES = ['error', 'warning', 'info', 'success'];
+// Alpha of a status color laid over bg for its tinted surface (see status.mjs).
+export const STATUS_BG_ALPHA = '26';
 
 export function loadPalette() {
   return JSON.parse(readFileSync(new URL('../../palette/ile-oyo.json', import.meta.url), 'utf8'));
@@ -84,6 +86,10 @@ export function validate(palette) {
         const r = contrast(hex, surface);
         if (r < MIN) errors.push(`${tag}: status.${k} ${hex} is ${r.toFixed(2)}:1 against ${s} ${surface}`);
       }
+      // As text on its own tinted surface (chips, banners) too.
+      const tint = blend(hex + STATUS_BG_ALPHA, bg);
+      const rt = contrast(hex, tint);
+      if (rt < MIN) errors.push(`${tag}: status.${k} ${hex} is ${rt.toFixed(2)}:1 on its tint ${tint}`);
       if (statusSeen.has(hex)) errors.push(`${tag}: status.${k} equals status.${statusSeen.get(hex)} (${hex})`);
       statusSeen.set(hex, k);
     }
