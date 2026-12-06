@@ -1,14 +1,15 @@
 <idea-plugin>
   <id>com.jazzykid.ile-oyo-theme</id>
-  <name>Ilé-Ọ̀yọ́</name>
+  <name>Ile-Oyo</name>
   <version>0.3.1</version>
-  <vendor url="https://github.com/ayoolaao/ile-oyo-theme">jazzykid</vendor>
+  <vendor url="https://github.com/ayoolaao/ile-oyo-theme">JazzyKid</vendor>
   <description><![CDATA[
-    <p><b>Ilé-Ọ̀yọ́</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
-    aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́, the historic Yoruba city and
-    empire: the deep indigo of ẹtù, the warm beige of sányán and the crimson
-    of àlàárì.</p>
-    <p>Two themes for the whole IDE, each with its matching editor color scheme:</p>
+    <p>Ile-Oyo is a color theme for the whole IDE, in dark and light. Its
+    name, <b>Ilé-Ọ̀yọ́</b>, means "home of Ọ̀yọ́", the historic Yoruba city and
+    empire, and its colors come from aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́:
+    the deep indigo of ẹtù, the warm beige of sányán and the crimson of
+    àlàárì.</p>
+    <p>Two themes, each with its matching editor color scheme:</p>
     <ul>
       <li><b>Ilé-Ọ̀yọ́ Alẹ́</b> (evening): dark, on an indigo ground</li>
       <li><b>Ilé-Ọ̀yọ́ Ọ̀sán</b> (afternoon): light, on a warm beige ground</li>
@@ -23,6 +24,16 @@
   <change-notes><![CDATA[
     <p><b>0.3.1</b></p>
     <p>No changes to the JetBrains theme in this version.</p>
+    <p><b>0.3.0</b></p>
+    <ul>
+      <li><b>VS Code, JetBrains, Kate, Typora</b> (Ọ̀sán): warnings use the darker warning color. <b>JetBrains IDE theme and Typora</b>: success (and Typora's "tip" alerts) use the new green.</li>
+      <li><b>JetBrains IDE theme</b>: a full description and per-version change notes in the plugin, for its JetBrains Marketplace page.</li>
+    </ul>
+    <p><b>0.2.0</b></p>
+    <ul>
+      <li><b>JetBrains IDEs</b>: Alẹ́ and Ọ̀sán editor color schemes (<code>.icls</code>, <code>themes/jetbrains/</code>) for IntelliJ IDEA, PyCharm, WebStorm and the rest, with screenshots.</li>
+      <li><b>JetBrains IDE theme</b>: a theme plugin (<code>themes/jetbrains/plugin/</code>, <code>ile-oyo-jetbrains-&lt;version>.jar</code> in releases) that colors the whole IDE (window, tool windows, tabs, menus, popups, controls) as well as the editor, built on the Islands look, for 2025.3 and later, with screenshots.</li>
+    </ul>
     <p>All changes: <a href="https://github.com/ayoolaao/ile-oyo-theme/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
   ]]></change-notes>
   <idea-version since-build="253" />

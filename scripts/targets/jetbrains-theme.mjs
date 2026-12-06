@@ -202,9 +202,18 @@ export function themeJson(palette, id) {
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // Store text: the JetBrains Marketplace page shows <description> and, per
-// version, <change-notes>. Both are HTML inside CDATA.
+// version, <change-notes>. Both are HTML inside CDATA. The Marketplace checks
+// them (JetBrains' intellij-plugin-verifier, Validator.kt): the plugin name
+// may only use ASCII letters, digits, spaces and .,+_-/:()#'&[]|, and the
+// description's text must start with at least 40 ASCII characters. So the
+// store name is spelled Ile-Oyo; the theme names in the IDE keep their marks.
 const REPO = 'https://github.com/ayoolaao/ile-oyo-theme';
 const ALSO = 'VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web';
+export const PLUGIN_NAME = 'Ile-Oyo';
+export const VENDOR = 'JazzyKid';
+export const ALLOWED_NAME = /^[a-zA-Z0-9 .,+_\-/:()#'&[\]|]+$/;
+export const LATIN_START = /^[A-Za-z0-9_\s!-/:-@[-`{-~\u2013\u2014]{40,}/;
+const NOTES_VERSIONS = 3; // change notes cover the last few versions with JetBrains changes
 
 /** Inline CHANGELOG Markdown (bold, code, links) → HTML. */
 function inlineHtml(md) {
@@ -214,34 +223,48 @@ function inlineHtml(md) {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
-/**
- * Change notes for this version: the CHANGELOG entry's bullets that mention
- * JetBrains (the rest are about other apps), as HTML.
- */
-export function changeNotes(changelog, version) {
+/** The bullets of one CHANGELOG entry that mention JetBrains (the rest are about other apps). */
+function jetbrainsBullets(changelog, version) {
   const bullets = [];
   for (const line of changelogSection(changelog, version).split('\n')) {
     if (line.startsWith('- ')) bullets.push(line.slice(2));
     else if (bullets.length && /^\s+\S/.test(line)) bullets[bullets.length - 1] += ' ' + line.trim();
     else if (line.trim()) bullets.push(null); // a paragraph ends the list item before it
   }
-  const items = bullets.filter((b) => b && b.includes('JetBrains'));
-  const list = items.length
-    ? `<ul>\n${items.map((b) => `      <li>${inlineHtml(b)}</li>`).join('\n')}\n    </ul>`
-    : '<p>No changes to the JetBrains theme in this version.</p>';
-  return `    <p><b>${version}</b></p>
-    ${list}
+  return bullets.filter((b) => b && b.includes('JetBrains'));
+}
+
+/**
+ * Change notes, as HTML: this version, then earlier dated versions, keeping
+ * only JetBrains bullets, until NOTES_VERSIONS versions with changes are shown.
+ */
+export function changeNotes(changelog, version) {
+  const dated = [...changelog.matchAll(/^## (\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)/gm)].map((m) => m[1]);
+  const start = dated.indexOf(version);
+  if (start === -1) changelogSection(changelog, version); // throws: no dated entry
+  const parts = [];
+  let shown = 0;
+  for (const v of dated.slice(start)) {
+    const items = jetbrainsBullets(changelog, v);
+    if (!items.length && v !== version) continue;
+    parts.push(`    <p><b>${v}</b></p>\n    ` + (items.length
+      ? `<ul>\n${items.map((b) => `      <li>${inlineHtml(b)}</li>`).join('\n')}\n    </ul>`
+      : '<p>No changes to the JetBrains theme in this version.</p>'));
+    if (items.length && ++shown === NOTES_VERSIONS) break;
+  }
+  return `${parts.join('\n')}
     <p>All changes: <a href="${REPO}/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>`;
 }
 
 export function description(palette) {
   const { ale, osan } = palette.variants;
   const n = palette.name;
-  return `    <p><b>${n}</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
-    aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́, the historic Yoruba city and
-    empire: the deep indigo of ẹtù, the warm beige of sányán and the crimson
-    of àlàárì.</p>
-    <p>Two themes for the whole IDE, each with its matching editor color scheme:</p>
+  return `    <p>${PLUGIN_NAME} is a color theme for the whole IDE, in dark and light. Its
+    name, <b>${n}</b>, means "home of Ọ̀yọ́", the historic Yoruba city and
+    empire, and its colors come from aṣọ-òkè, the hand-loomed cloth of Ọ̀yọ́:
+    the deep indigo of ẹtù, the warm beige of sányán and the crimson of
+    àlàárì.</p>
+    <p>Two themes, each with its matching editor color scheme:</p>
     <ul>
       <li><b>${n} ${ale.name}</b> (${ale.meaning}): dark, on an indigo ground</li>
       <li><b>${n} ${osan.name}</b> (${osan.meaning}): light, on a warm beige ground</li>
@@ -261,9 +284,9 @@ export function pluginXml(palette, changelog = readFileSync(join(ROOT, 'CHANGELO
     .join('\n');
   return `<idea-plugin>
   <id>${PLUGIN_ID}</id>
-  <name>${escape(palette.name)}</name>
+  <name>${PLUGIN_NAME}</name>
   <version>${palette.version}</version>
-  <vendor url="${REPO}">jazzykid</vendor>
+  <vendor url="${REPO}">${VENDOR}</vendor>
   <description><![CDATA[
 ${description(palette)}
   ]]></description>
