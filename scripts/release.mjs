@@ -9,7 +9,8 @@
 // - Ile-Oyo-{Ale,Osan}.terminal   Terminal.app profiles
 // - Ile-Oyo-{Ale,Osan}.icls       JetBrains editor color schemes
 // - ile-oyo-jetbrains-<version>.jar JetBrains IDE theme plugin (both variants)
-// - Ile-Oyo-{Ale,Osan}.xccolortheme Xcode themes
+// - Ile-Oyo-{Ale,Osan}.xccolortheme Xcode themes (Xcode 26 and earlier)
+// - Ile-Oyo-{Ale,Osan}.xcworkspacecolortheme Xcode 27 themes
 // - ile-oyo-firefox-<version>.zip  Firefox theme (for addons.mozilla.org)
 // - ile-oyo-chrome-{ale,osan}-<version>.zip  Chrome themes (Chrome Web Store)
 // - ile-oyo-{ale,osan}.theme      Kate themes
@@ -63,6 +64,7 @@ run('zip', ['-q', '-X', '-r', join(DIST, `ile-oyo-jetbrains-${version}.jar`), 'M
 for (const v of ['Ale', 'Osan']) {
   copyFileSync(join(ROOT, `themes/iterm/Ile-Oyo-${v}.itermcolors`), join(DIST, `Ile-Oyo-${v}.itermcolors`));
   copyFileSync(join(ROOT, `themes/xcode/Ile-Oyo-${v}.xccolortheme`), join(DIST, `Ile-Oyo-${v}.xccolortheme`));
+  copyFileSync(join(ROOT, `themes/xcode/Ile-Oyo-${v}.xcworkspacecolortheme`), join(DIST, `Ile-Oyo-${v}.xcworkspacecolortheme`));
   copyFileSync(join(ROOT, `themes/terminal/Ile-Oyo-${v}.terminal`), join(DIST, `Ile-Oyo-${v}.terminal`));
   copyFileSync(join(ROOT, `themes/jetbrains/Ile-Oyo-${v}.icls`), join(DIST, `Ile-Oyo-${v}.icls`));
 }
@@ -86,6 +88,8 @@ const expected = [
   `ile-oyo-jetbrains-${version}.jar`,
   'Ile-Oyo-Ale.xccolortheme',
   'Ile-Oyo-Osan.xccolortheme',
+  'Ile-Oyo-Ale.xcworkspacecolortheme',
+  'Ile-Oyo-Osan.xcworkspacecolortheme',
   `ile-oyo-firefox-${version}.zip`,
   `ile-oyo-chrome-ale-${version}.zip`,
   `ile-oyo-chrome-osan-${version}.zip`,
@@ -115,7 +119,7 @@ const notes = `${changelogSection(readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8
   Then pick **Ilé-Ọ̀yọ́ Alẹ́** or **Ilé-Ọ̀yọ́ Ọ̀sán** under Preferences: Color Theme.
 - **iTerm2**: double-click an \`.itermcolors\` file, or iTerm2 → Settings → Profiles → Colors → Color Presets → Import.
 - **Terminal.app**: double-click an \`.terminal\` file (or Terminal → Settings → Profiles → … → Import…).
-- **Xcode**: Settings → Appearance → Themes → Choose… → Import…, then select an \`.xccolortheme\` file.
+- **Xcode 27**: copy the \`.xcworkspacecolortheme\` files to \`~/Library/Developer/Xcode/UserData/FontAndColorThemes/\` and restart Xcode (remove any Ile-Oyo \`.xccolortheme\` there first), then pick the theme in Settings → Appearance. **Xcode 26 and earlier**: copy the \`.xccolortheme\` files to the same folder and restart Xcode.
 - **Firefox**: addons.mozilla.org listing coming soon. To try it now: \`about:debugging\` → This Firefox → Load Temporary Add-on… → select \`ile-oyo-firefox-${version}.zip\`.
 - **Chrome** (and other Chromium browsers): Chrome Web Store, [Ilé-Ọ̀yọ́ Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp) (dark) or [Ilé-Ọ̀yọ́ Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh) (light). Or unpacked: unzip \`ile-oyo-chrome-ale-${version}.zip\` (dark) or \`ile-oyo-chrome-osan-${version}.zip\` (light), open \`chrome://extensions\`, turn on Developer mode, click Load unpacked and select the unzipped folder.
 - **JetBrains IDEs** (IntelliJ IDEA, PyCharm, WebStorm, …; 2025.3 or later): Settings → Plugins → ⚙ → Install Plugin from Disk… → select \`ile-oyo-jetbrains-${version}.jar\`, then pick the theme in Settings → Appearance & Behavior → Appearance. For the editor colors only: Settings → Editor → Color Scheme → ⚙ → Import Scheme…, then select an \`.icls\` file.

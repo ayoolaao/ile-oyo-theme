@@ -9,6 +9,7 @@ import iterm from './targets/iterm.mjs';
 import css from './targets/css.mjs';
 import vscode from './targets/vscode.mjs';
 import xcode from './targets/xcode.mjs';
+import xcodeWorkspace from './targets/xcode-workspace.mjs';
 import firefox from './targets/firefox.mjs';
 import chrome from './targets/chrome.mjs';
 import kate from './targets/kate.mjs';
@@ -20,7 +21,7 @@ import jetbrainsTheme from './targets/jetbrains-theme.mjs';
 import arcane from './targets/arcane.mjs';
 import legal from './targets/legal.mjs';
 
-const TARGETS = { iterm, css, vscode, xcode, firefox, chrome, kate, zsh, terminal, typora, jetbrains, jetbrainsTheme, arcane, legal };
+const TARGETS = { iterm, css, vscode, xcode, xcodeWorkspace, firefox, chrome, kate, zsh, terminal, typora, jetbrains, jetbrainsTheme, arcane, legal };
 const checkOnly = process.argv.includes('--check');
 
 const palette = loadPalette();

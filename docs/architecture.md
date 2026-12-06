@@ -37,7 +37,7 @@ Avoid attributing the palette to *adire*: it is associated with Abẹ́òkúta, 
 | iTerm2 | `themes/iterm/` | `iterm.mjs` | one `.itermcolors` each | GitHub Releases |
 | CSS | `themes/css/` | `css.mjs` | both in one stylesheet | npm `ile-oyo-theme` |
 | VS Code | `themes/vscode/` | `vscode.mjs` | two themes in one extension | Marketplace `jazzykid.ile-oyo-theme`, GitHub Releases |
-| Xcode | `themes/xcode/` | `xcode.mjs` | one `.xccolortheme` each | GitHub Releases |
+| Xcode | `themes/xcode/` | `xcode.mjs`, `xcode-workspace.mjs` | one `.xccolortheme` (Xcode 26 and earlier) and one `.xcworkspacecolortheme` (Xcode 27) each | GitHub Releases |
 | Firefox | `themes/firefox/` | `firefox.mjs` | one theme, switches with the system | addons.mozilla.org (coming), GitHub Releases |
 | Chrome | `themes/chrome/` | `chrome.mjs` | one theme extension each | Chrome Web Store (items `megdpgmgcpemjlpblgipchjjhmepmahp`, `pphaaicagihjojehmboaeejbjifclpmh`), GitHub Releases |
 | JetBrains | `themes/jetbrains/` | `jetbrains.mjs` | one `.icls` editor scheme each | GitHub Releases |
@@ -275,6 +275,25 @@ preprocessor directives and attributes, which use orange. Fonts are SF Mono
 Medium 12 pt; comments are italic, and doc-comment keywords and `MARK:` lines
 bold, as in Xcode.
 
+**Xcode 27** has its own format, `.xcworkspacecolortheme`
+(`scripts/targets/xcode-workspace.mjs`): JSON with a "recipe" of a background
+color, light or dark, a primary (accent) and secondary tint, and 35 color
+overrides for the editor and each kind of code. Colors are OKLCH (hue in
+radians, `"gamut": "P3"`), made from the palette hex by
+`scripts/lib/oklch.mjs`. The format is undocumented; the keys are the ones
+Xcode 27.2 writes when it converts an imported `.xccolortheme`
+(`DVTUserInterfaceKit`). Xcode renders a workspace theme's colors exactly, but
+its converter relights an imported `.xccolortheme` (Alẹ́'s background from
+OKLCH L 0.29 to 0.35, and every syntax color about 0.05 lighter), so Xcode 27
+gets this file instead. Each override takes the color of the matching
+`.xccolortheme` syntax type; the current line and selection are blended onto
+the background. The primary tint is blue (as in VS Code and JetBrains), the
+secondary tint is `bg`, and `showsInAllColorSchemes` lists both themes under
+Light and Dark, as Xcode's converter does. When an `.xccolortheme` with the
+same name is also installed, Xcode 27 converts that one and ignores this file.
+`tests/xcode-workspace.test.mjs` checks the keys, that every color converts
+back to its palette hex, and 4.5:1 on the background and current line.
+
 ## Target: Firefox
 
 One static theme extension in `themes/firefox/` (`scripts/targets/firefox.mjs`),
@@ -490,7 +509,7 @@ have a dated entry for it, `## <version> (YYYY-MM-DD)` (`tests/versions.test.mjs
 | `npm run lint:firefox` | Mozilla's add-on linter on `themes/firefox`, warnings as errors |
 | `npm run package:vscode` | Tests, then `dist/ile-oyo-theme-<version>.vsix` |
 | `npm run pack:css` | Tests, then `npm pack --dry-run` of `themes/css` |
-| `npm run release:dist` | Tests, then every release file into `dist/`: `.vsix`, npm `.tgz`, both `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme`, the Firefox `.zip`, both Chrome `.zip`s, both Kate `.theme` files, both Typora `.css` files, the Zsh `.zsh` and `.ini` files, `ile-oyo-arcane.json`, `release-notes.md` (CHANGELOG entry, install lines, SHA-256) |
+| `npm run release:dist` | Tests, then every release file into `dist/`: `.vsix`, npm `.tgz`, both `.itermcolors`, `.terminal`, `.icls`, `.xccolortheme` and `.xcworkspacecolortheme`, the Firefox `.zip`, both Chrome `.zip`s, both Kate `.theme` files, both Typora `.css` files, the Zsh `.zsh` and `.ini` files, `ile-oyo-arcane.json`, `release-notes.md` (CHANGELOG entry, install lines, SHA-256) |
 | `npm run screenshot:vscode`, `screenshot:iterm`, `screenshot:jetbrains` (`-- open\|capture ale\|osan`), `screenshot:jetbrains-theme`, `screenshot:terminal`, `screenshot:chrome`, `screenshot:kate`, `screenshot:typora`, `screenshot:zsh`, `screenshot:arcane`, `screenshot:xcode` and `screenshot:firefox` (`-- ale\|osan`) | Retake the README screenshots (macOS; `screenshot:arcane` also needs Docker) |
 | `npm run preview` | Builds `preview/index.html` from the palette and opens it |
 | `npm run preview -- --compare <file>` | Side-by-side with another palette (either format) → `preview/compare.html` |
@@ -517,7 +536,7 @@ Connect), so no publishing tokens exist anywhere.
      until you approve it with 2FA (`npm stage approve <id>`, or Staged
      Packages on npmjs.com);
    - **github-release**: the GitHub Release with the `.vsix`, the
-     `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme` files, the JetBrains plugin `.jar`, the Firefox and Chrome `.zip`s, the Kate, Typora and Zsh files, `ile-oyo-arcane.json` and `release-notes.md`, only after both stores succeed.
+     `.itermcolors`, `.terminal`, `.icls`, `.xccolortheme` and `.xcworkspacecolortheme` files, the JetBrains plugin `.jar`, the Firefox and Chrome `.zip`s, the Kate, Typora and Zsh files, `ile-oyo-arcane.json` and `release-notes.md`, only after both stores succeed.
 
    - **publish-chrome**, **publish-firefox**, **publish-jetbrains**: submit
      the same files to the Chrome Web Store (both items), addons.mozilla.org
