@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.jazzykid.ile-oyo-theme</id>
   <name>Ilé-Ọ̀yọ́</name>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <vendor url="https://github.com/ayoolaao/ile-oyo-theme">jazzykid</vendor>
   <description><![CDATA[
     <p><b>Ilé-Ọ̀yọ́</b> (Ile-Oyo, "home of Ọ̀yọ́") is a color theme woven from
@@ -21,10 +21,10 @@
     <p>Also for VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web: <a href="https://github.com/ayoolaao/ile-oyo-theme">github.com/ayoolaao/ile-oyo-theme</a>.</p>
   ]]></description>
   <change-notes><![CDATA[
-    <p><b>0.2.0</b></p>
+    <p><b>0.3.0</b></p>
     <ul>
-      <li><b>JetBrains IDEs</b>: Alẹ́ and Ọ̀sán editor color schemes (<code>.icls</code>, <code>themes/jetbrains/</code>) for IntelliJ IDEA, PyCharm, WebStorm and the rest, with screenshots.</li>
-      <li><b>JetBrains IDE theme</b>: a theme plugin (<code>themes/jetbrains/plugin/</code>, <code>ile-oyo-jetbrains-&lt;version>.jar</code> in releases) that colors the whole IDE (window, tool windows, tabs, menus, popups, controls) as well as the editor, built on the Islands look, for 2025.3 and later, with screenshots.</li>
+      <li><b>VS Code, JetBrains, Kate, Typora</b> (Ọ̀sán): warnings use the darker warning color. <b>JetBrains IDE theme and Typora</b>: success (and Typora's "tip" alerts) use the new green.</li>
+      <li><b>JetBrains IDE theme</b>: a full description and per-version change notes in the plugin, for its JetBrains Marketplace page.</li>
     </ul>
     <p>All changes: <a href="https://github.com/ayoolaao/ile-oyo-theme/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
   ]]></change-notes>
