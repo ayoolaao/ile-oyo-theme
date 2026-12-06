@@ -16,6 +16,11 @@ theme looks is a minor version; a fix that doesn't is a patch.
   `#FA7B9F`); Ọ̀sán's comment (`#4B5A7A`) and yellow (`#765400`) are a little
   darker. Hues don't change. Terminal colors 1–7 (Alẹ́) and 3 and 8 (Ọ̀sán)
   follow. Status colors don't change.
+- **Xcode 27**: native `.xcworkspacecolortheme` themes, in releases too.
+  Xcode 27 converts an imported `.xccolortheme` and makes it lighter (Alẹ́'s
+  background and every code color); these files keep the palette's exact
+  colors and a blue accent. Install by copying them to Xcode's themes folder.
+  The `.xccolortheme` files stay for Xcode 26 and earlier.
 - **Chrome**: both themes are on the Chrome Web Store
   ([Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp), [Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh)).
 - **Chrome, Firefox, JetBrains**: the release workflow now publishes new
