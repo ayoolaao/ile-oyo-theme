@@ -4,7 +4,9 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
-## Unreleased
+## 0.3.0 (2026-12-05)
+
+Status colors, the Arcane theme, and store listing material.
 
 - **Arcane**: an application theme for the Arcane Docker manager
   (`themes/arcane/`, `ile-oyo-arcane.json` in releases) with Ọ̀sán as light
