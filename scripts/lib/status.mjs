@@ -3,14 +3,15 @@
 // npm run check); this adds the tinted surface for each. Shared by every
 // target that shows status (VS Code, JetBrains, Kate, Typora, CSS).
 // Documented in docs/architecture.md under "Status colors".
-import { blend, STATUS_ROLES } from './palette.mjs';
+import { blend, STATUS_BG_ALPHA, STATUS_ROLES } from './palette.mjs';
 
 export { STATUS_ROLES };
 
 // Alpha of a status color laid over bg for a tinted surface (banners, badges,
-// alerts). At 15% the variant's fg stays above 8:1 on it, and the status color
-// above 3:1 (enough for a border or icon, not for text).
-export const STATUS_BG_ALPHA = '26';
+// alerts), 15%. Defined in palette.mjs, whose checks need it. On its tint each
+// status color still reaches 4.5:1 (a palette rule), so it is safe as text
+// there; fg stays above 8:1.
+export { STATUS_BG_ALPHA };
 
 /** A variant's status colors: { error, errorBg, warning, warningBg, … }. */
 export function statusColors(v) {

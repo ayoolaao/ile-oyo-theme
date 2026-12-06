@@ -12,7 +12,6 @@ import { colorFor } from '../scripts/targets/kate.mjs';
 import typora, { FILES as TYPORA_FILES } from '../scripts/targets/typora.mjs';
 
 const palette = loadPalette();
-const NON_TEXT = 3; // WCAG 2.1 1.4.11, borders and icons
 
 test('every variant defines every status color', () => {
   for (const v of Object.values(palette.variants)) assert.deepEqual(Object.keys(v.status), STATUS_ROLES);
@@ -28,13 +27,13 @@ for (const [id, v] of Object.entries(palette.variants)) {
     }
   });
 
-  test(`${id}: tinted status surfaces keep fg at 4.5:1 and the status color at 3:1`, () => {
+  test(`${id}: tinted status surfaces keep fg and the status color at 4.5:1`, () => {
     for (const role of STATUS_ROLES) {
       const bg = s[`${role}Bg`];
       const fg = contrast(v.palette.fg, bg);
       const mark = contrast(s[role], bg);
       assert.ok(fg >= MIN, `fg on ${role}Bg ${bg}: ${fg.toFixed(2)}`);
-      assert.ok(mark >= NON_TEXT, `${role} on ${role}Bg ${bg}: ${mark.toFixed(2)}`);
+      assert.ok(mark >= MIN, `${role} on ${role}Bg ${bg}: ${mark.toFixed(2)}`);
     }
   });
 

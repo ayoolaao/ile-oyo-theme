@@ -19,14 +19,14 @@ export const ale = {
     "pink": "#FA7B9F"
   },
   status: {
-    "error": "#EC6C64",
-    "errorBg": "#393550",
+    "error": "#FF8177",
+    "errorBg": "#3C3852",
     "warning": "#DAA520",
     "warningBg": "#373D45",
-    "info": "#6E9DF5",
-    "infoBg": "#273C65",
-    "success": "#5DA44E",
-    "successBg": "#243D4C"
+    "info": "#7BABFF",
+    "infoBg": "#283E67",
+    "success": "#72BA63",
+    "successBg": "#27404F"
   },
   ui: {
     "bgDarker": "#0F1F3C",
@@ -81,12 +81,12 @@ export const osan = {
   status: {
     "error": "#A52A2A",
     "errorBg": "#E8CAB6",
-    "warning": "#7A5601",
-    "warningBg": "#E2D1AF",
+    "warning": "#765300",
+    "warningBg": "#E1D0AF",
     "info": "#35589D",
     "infoBg": "#D8D1C7",
-    "success": "#246B11",
-    "successBg": "#D5D4B2"
+    "success": "#1F6609",
+    "successBg": "#D4D3B1"
   },
   ui: {
     "bgDarker": "#E4D6BE",

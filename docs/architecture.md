@@ -127,8 +127,8 @@ Alẹ́'s text is a less yellow sányán, `#ECE7DF` (same lightness and hue as
   strongest highlight any target uses), so code on the cursor's line stays
   readable.
 - **Status colors:** `status` has exactly error, warning, info and success,
-  no two alike, each 4.5:1 or more against `bg`, `ui.bg_dark` and
-  `ui.bg_darker`.
+  no two alike, each 4.5:1 or more against `bg`, `ui.bg_dark`,
+  `ui.bg_darker` and its own tinted surface (15% of itself over `bg`).
 - **ANSI contrast:** colors 1–6, 8 and 9–14 must reach 4.5:1 in both variants.
   Black and white swap roles by mode: in Alẹ́ (dark), white (7, 15) is text and
   black (0) is exempt; in Ọ̀sán (light), black (0) is text and white (7, 15) is
@@ -174,10 +174,10 @@ separate from them, so status can be clearer without changing code colors:
 
 | Status | Alẹ́ | Ọ̀sán | Seen as |
 | ------ | --- | ---- | ------- |
-| error | `#EC6C64` | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
-| warning | `#DAA520` (= yellow) | `#7A5601` (yellow, darker) | warnings, Typora "warning" alerts |
-| info | `#6E9DF5` | `#35589D` (= blue) | info markers, Typora "note" alerts |
-| success | `#5DA44E` | `#246B11` | success, Typora "tip" alerts |
+| error | `#FF8177` | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
+| warning | `#DAA520` (= yellow) | `#765300` (yellow, darker) | warnings, Typora "warning" alerts |
+| info | `#7BABFF` | `#35589D` (= blue) | info markers, Typora "note" alerts |
+| success | `#72BA63` | `#1F6609` | success, Typora "tip" alerts |
 
 Success is a leaf green (OKLCH hue 140, chroma 0.14), not the olive code
 `green` (hue 117, chroma 0.074), which read too dull for "passed" or
@@ -189,9 +189,11 @@ same hue, lightness moved (warning also loses a little chroma to stay in
 sRGB).
 
 Each status also has a tinted surface for banners, badges and alerts: the
-status color at 15% over `bg`. It carries `fg` text (8.9:1 or more); the
-status color on it is for the border or icon (3:1 or more, WCAG 1.4.11), not
-for text. At 15% the success and warning tints look alike, so the border,
+status color at 15% over `bg`. Both `fg` (8.6:1 or more) and the status color
+itself (4.5:1 or more, a palette rule since 2026-12-06) are text-safe on it,
+so a chip can use colored status text. That rule is why Alẹ́'s error, info
+and success and Ọ̀sán's warning and success sit above 5.6:1 on `bg`: the tint
+pulls the surface toward the color (reported by JazzyLounge). At 15% the success and warning tints look alike, so the border,
 title or icon has to say which is which. `tests/status.test.mjs` checks the
 tints and that every target uses the status colors.
 

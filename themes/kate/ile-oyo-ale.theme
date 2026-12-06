@@ -123,8 +123,8 @@
             "selected-text-color": "#CB93B5"
         },
         "Information": {
-            "text-color": "#6E9DF5",
-            "selected-text-color": "#6E9DF5"
+            "text-color": "#7BABFF",
+            "selected-text-color": "#7BABFF"
         },
         "Warning": {
             "text-color": "#DAA520",
@@ -136,8 +136,8 @@
             "bold": true
         },
         "Error": {
-            "text-color": "#EC6C64",
-            "selected-text-color": "#EC6C64",
+            "text-color": "#FF8177",
+            "selected-text-color": "#FF8177",
             "underline": true
         },
         "Others": {
@@ -169,7 +169,7 @@
         "MarkBreakpointDisabled": "#CB93B5",
         "MarkExecution": "#37496B",
         "MarkWarning": "#DAA520",
-        "MarkError": "#EC6C64",
+        "MarkError": "#FF8177",
         "TemplateBackground": "#152540",
         "TemplatePlaceholder": "#344454",
         "TemplateFocusedPlaceholder": "#4F5D5C",

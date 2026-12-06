@@ -127,8 +127,8 @@
             "selected-text-color": "#35589D"
         },
         "Warning": {
-            "text-color": "#7A5601",
-            "selected-text-color": "#7A5601"
+            "text-color": "#765300",
+            "selected-text-color": "#765300"
         },
         "Alert": {
             "text-color": "#A52A2A",
@@ -168,7 +168,7 @@
         "MarkBreakpointReached": "#765400",
         "MarkBreakpointDisabled": "#6B3A5A",
         "MarkExecution": "#C7BAA3",
-        "MarkWarning": "#7A5601",
+        "MarkWarning": "#765300",
         "MarkError": "#A52A2A",
         "TemplateBackground": "#EEDDC2",
         "TemplatePlaceholder": "#D2C9AB",

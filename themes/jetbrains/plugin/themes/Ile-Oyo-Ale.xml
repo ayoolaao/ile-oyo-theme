@@ -278,9 +278,9 @@
     </option>
     <option name="ERRORS_ATTRIBUTES">
       <value>
-        <option name="EFFECT_COLOR" value="EC6C64" />
+        <option name="EFFECT_COLOR" value="FF8177" />
         <option name="EFFECT_TYPE" value="2" />
-        <option name="ERROR_STRIPE_COLOR" value="EC6C64" />
+        <option name="ERROR_STRIPE_COLOR" value="FF8177" />
       </value>
     </option>
     <option name="WARNING_ATTRIBUTES">
@@ -439,7 +439,7 @@
     </option>
     <option name="CONSOLE_ERROR_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="EC6C64" />
+        <option name="FOREGROUND" value="FF8177" />
       </value>
     </option>
     <option name="CONSOLE_SYSTEM_OUTPUT">
