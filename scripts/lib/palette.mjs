@@ -59,10 +59,15 @@ export function validate(palette) {
       }
     }
 
-    // Text colors reach MIN against bg.
+    // Text colors reach MIN against bg, and on the current-line highlight
+    // (other.line_highlight over bg, the strongest highlight any target
+    // uses), so code on the cursor's line stays readable too.
+    const line = blend(v.other.line_highlight, bg);
     for (const k of ['fg', 'comment', ...ACCENTS]) {
       const r = contrast(v.palette[k], bg);
       if (r < MIN) errors.push(`${tag}: ${k} ${v.palette[k]} is ${r.toFixed(2)}:1 against bg`);
+      const rl = contrast(v.palette[k], line);
+      if (rl < MIN) errors.push(`${tag}: ${k} ${v.palette[k]} is ${rl.toFixed(2)}:1 on the current line ${line}`);
     }
 
     // Status colors: every role, no two alike. They're UI text as much as code

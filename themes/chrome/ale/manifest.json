@@ -14,18 +14,18 @@
       "frame_inactive": [15, 31, 60],
       "background_tab": [15, 31, 60],
       "background_tab_inactive": [15, 31, 60],
-      "tab_text": [244, 230, 206],
+      "tab_text": [236, 231, 223],
       "tab_background_text": [137, 148, 170],
       "tab_background_text_inactive": [137, 148, 170],
       "toolbar": [26, 43, 76],
-      "toolbar_text": [244, 230, 206],
-      "toolbar_button_icon": [244, 230, 206],
-      "bookmark_text": [244, 230, 206],
+      "toolbar_text": [236, 231, 223],
+      "toolbar_button_icon": [236, 231, 223],
+      "bookmark_text": [236, 231, 223],
       "omnibox_background": [15, 31, 60],
-      "omnibox_text": [244, 230, 206],
+      "omnibox_text": [236, 231, 223],
       "ntp_background": [26, 43, 76],
-      "ntp_text": [244, 230, 206],
-      "ntp_link": [110, 157, 245]
+      "ntp_text": [236, 231, 223],
+      "ntp_link": [116, 163, 251]
     }
   }
 }

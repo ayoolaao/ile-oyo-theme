@@ -16,14 +16,14 @@
     <option name="SELECTION_BACKGROUND_INACTIVE" value="D9CCB4" />
     <option name="INDENT_GUIDE" value="C7BAA3" />
     <option name="VISUAL_INDENT_GUIDE" value="C7BAA3" />
-    <option name="SELECTED_INDENT_GUIDE" value="576788" />
+    <option name="SELECTED_INDENT_GUIDE" value="4B5A7A" />
     <option name="RIGHT_MARGIN_COLOR" value="C7BAA3" />
     <option name="METHOD_SEPARATORS_COLOR" value="C7BAA3" />
     <option name="TEARLINE_COLOR" value="C7BAA3" />
-    <option name="SELECTED_TEARLINE_COLOR" value="576788" />
+    <option name="SELECTED_TEARLINE_COLOR" value="4B5A7A" />
     <option name="WHITESPACES" value="C7BAA3" />
     <option name="FOLDED_TEXT_BORDER_COLOR" value="C7BAA3" />
-    <option name="ANNOTATIONS_COLOR" value="576788" />
+    <option name="ANNOTATIONS_COLOR" value="4B5A7A" />
     <option name="DOCUMENTATION_COLOR" value="F3EDE4" />
     <option name="LOOKUP_COLOR" value="F3EDE4" />
     <option name="NOTIFICATION_BACKGROUND" value="F3EDE4" />
@@ -34,11 +34,11 @@
     <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="CAA683" />
     <option name="FILESTATUS_ADDED" value="4B5320" />
     <option name="FILESTATUS_MODIFIED" value="35589D" />
-    <option name="FILESTATUS_DELETED" value="576788" />
+    <option name="FILESTATUS_DELETED" value="4B5A7A" />
     <option name="FILESTATUS_RENAMED" value="2A5B5C" />
     <option name="FILESTATUS_MERGED" value="6B3A5A" />
     <option name="FILESTATUS_UNKNOWN" value="A52A2A" />
-    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="576788" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="4B5A7A" />
     <option name="FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_CONFLICTS" value="A52A2A" />
   </colors>
   <attributes>
@@ -87,7 +87,7 @@
     </option>
     <option name="DEFAULT_STRING">
       <value>
-        <option name="FOREGROUND" value="876002" />
+        <option name="FOREGROUND" value="765400" />
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
@@ -130,30 +130,30 @@
     </option>
     <option name="DEFAULT_LINE_COMMENT">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_BLOCK_COMMENT">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_DOC_COMMENT">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
     <option name="DEFAULT_DOC_MARKUP">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
       </value>
     </option>
     <option name="DEFAULT_DOC_COMMENT_TAG">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
         <option name="FONT_TYPE" value="3" />
       </value>
     </option>
@@ -292,9 +292,9 @@
     </option>
     <option name="INFO_ATTRIBUTES">
       <value>
-        <option name="EFFECT_COLOR" value="576788" />
+        <option name="EFFECT_COLOR" value="4B5A7A" />
         <option name="EFFECT_TYPE" value="2" />
-        <option name="ERROR_STRIPE_COLOR" value="576788" />
+        <option name="ERROR_STRIPE_COLOR" value="4B5A7A" />
       </value>
     </option>
     <option name="TYPO">
@@ -328,14 +328,14 @@
     </option>
     <option name="NOT_USED_ELEMENT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
       </value>
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="876002" />
+        <option name="FOREGROUND" value="765400" />
         <option name="FONT_TYPE" value="3" />
-        <option name="ERROR_STRIPE_COLOR" value="876002" />
+        <option name="ERROR_STRIPE_COLOR" value="765400" />
       </value>
     </option>
     <option name="HYPERLINK_ATTRIBUTES">
@@ -354,8 +354,8 @@
     </option>
     <option name="SEARCH_RESULT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="D9C49B" />
-        <option name="ERROR_STRIPE_COLOR" value="876002" />
+        <option name="BACKGROUND" value="D4C19A" />
+        <option name="ERROR_STRIPE_COLOR" value="765400" />
       </value>
     </option>
     <option name="TEXT_SEARCH_RESULT_ATTRIBUTES">
@@ -395,7 +395,7 @@
     </option>
     <option name="FOLDED_TEXT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
         <option name="BACKGROUND" value="F3EDE4" />
       </value>
     </option>
@@ -444,7 +444,7 @@
     </option>
     <option name="CONSOLE_SYSTEM_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
       </value>
     </option>
     <option name="CONSOLE_USER_INPUT">
@@ -480,7 +480,7 @@
     </option>
     <option name="CONSOLE_YELLOW_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="876002" />
+        <option name="FOREGROUND" value="765400" />
       </value>
     </option>
     <option name="CONSOLE_YELLOW_BRIGHT_OUTPUT">
@@ -525,7 +525,7 @@
     </option>
     <option name="CONSOLE_DARKGRAY_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="576788" />
+        <option name="FOREGROUND" value="4B5A7A" />
       </value>
     </option>
     <option name="CONSOLE_WHITE_OUTPUT">

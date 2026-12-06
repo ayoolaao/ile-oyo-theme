@@ -62,16 +62,16 @@
             "selected-text-color": "#8B4513"
         },
         "Char": {
-            "text-color": "#876002",
-            "selected-text-color": "#876002"
+            "text-color": "#765400",
+            "selected-text-color": "#765400"
         },
         "String": {
-            "text-color": "#876002",
-            "selected-text-color": "#876002"
+            "text-color": "#765400",
+            "selected-text-color": "#765400"
         },
         "VerbatimString": {
-            "text-color": "#876002",
-            "selected-text-color": "#876002"
+            "text-color": "#765400",
+            "selected-text-color": "#765400"
         },
         "SpecialString": {
             "text-color": "#A52A2A",
@@ -98,18 +98,18 @@
             "selected-text-color": "#6B3A5A"
         },
         "Comment": {
-            "text-color": "#576788",
-            "selected-text-color": "#576788",
+            "text-color": "#4B5A7A",
+            "selected-text-color": "#4B5A7A",
             "italic": true
         },
         "Documentation": {
-            "text-color": "#576788",
-            "selected-text-color": "#576788",
+            "text-color": "#4B5A7A",
+            "selected-text-color": "#4B5A7A",
             "italic": true
         },
         "Annotation": {
-            "text-color": "#576788",
-            "selected-text-color": "#576788",
+            "text-color": "#4B5A7A",
+            "selected-text-color": "#4B5A7A",
             "italic": true,
             "bold": true
         },
@@ -149,7 +149,7 @@
         "BackgroundColor": "#F4E6CE",
         "TextSelection": "#C7BAA3",
         "CurrentLine": "#DFD2BA",
-        "SearchHighlight": "#D9C49B",
+        "SearchHighlight": "#D4C19A",
         "ReplaceHighlight": "#CAA683",
         "BracketMatching": "#C1C3B1",
         "CodeFolding": "#D8D1C7",
@@ -165,7 +165,7 @@
         "SpellChecking": "#A52A2A",
         "MarkBookmark": "#35589D",
         "MarkBreakpointActive": "#A52A2A",
-        "MarkBreakpointReached": "#876002",
+        "MarkBreakpointReached": "#765400",
         "MarkBreakpointDisabled": "#6B3A5A",
         "MarkExecution": "#C7BAA3",
         "MarkWarning": "#7A5601",

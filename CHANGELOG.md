@@ -6,6 +6,16 @@ theme looks is a minor version; a fix that doesn't is a patch.
 
 ## Unreleased
 
+- **Alẹ́ text** is a less yellow sányán, `#ECE7DF` (was `#F4E6CE`), at the
+  same contrast (11.4:1). Ọ̀sán's background stays `#F4E6CE`.
+- **Code on the current line stays readable**: every text color now reaches
+  4.5:1 on the current-line highlight too (a new palette rule), where most
+  used to drop to about 3.8:1. Alẹ́'s comment and code colors are a little
+  lighter (comment `#99A4BA`, red `#FE7D73`, orange `#DF9163`, green
+  `#9EA973`, cyan `#7AADAC`, blue `#74A3FB`, purple `#CB93B5`, pink
+  `#FA7B9F`); Ọ̀sán's comment (`#4B5A7A`) and yellow (`#765400`) are a little
+  darker. Hues don't change. Terminal colors 1–7 (Alẹ́) and 3 and 8 (Ọ̀sán)
+  follow. Status colors don't change.
 - **Chrome, Firefox, JetBrains**: the release workflow now publishes new
   versions to the Chrome Web Store, addons.mozilla.org and the JetBrains
   Marketplace (`scripts/publish-store.mjs`), signing the JetBrains plugin.
