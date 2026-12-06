@@ -6,6 +6,7 @@ export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const MIN = 4.5; // WCAG 2.1 AA, normal text
 export const MIN_SELECTION = 1.5; // selection must stand out from bg
 export const ACCENTS = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink'];
+export const STATUS_ROLES = ['error', 'warning', 'info', 'success'];
 
 export function loadPalette() {
   return JSON.parse(readFileSync(new URL('../../palette/ile-oyo.json', import.meta.url), 'utf8'));
@@ -52,7 +53,7 @@ export function validate(palette) {
     const tag = `${v.name} (${id})`;
 
     // Every color is well-formed uppercase hex.
-    for (const group of ['palette', 'ui', 'ansi', 'other']) {
+    for (const group of ['palette', 'status', 'ui', 'ansi', 'other']) {
       for (const [k, hex] of Object.entries(v[group])) {
         if (!hexRe.test(hex)) errors.push(`${tag}: ${group}.${k} "${hex}" is not #RRGGBB[AA]`);
       }
@@ -62,6 +63,24 @@ export function validate(palette) {
     for (const k of ['fg', 'comment', ...ACCENTS]) {
       const r = contrast(v.palette[k], bg);
       if (r < MIN) errors.push(`${tag}: ${k} ${v.palette[k]} is ${r.toFixed(2)}:1 against bg`);
+    }
+
+    // Status colors: every role, no two alike. They're UI text as much as code
+    // text (status bars, panels), so like ui.muted they pass on bg, bg_dark and
+    // bg_darker.
+    const roles = Object.keys(v.status ?? {});
+    if (roles.join() !== STATUS_ROLES.join()) errors.push(`${tag}: status must be exactly ${STATUS_ROLES.join(', ')}`);
+    const statusSeen = new Map();
+    for (const k of STATUS_ROLES) {
+      const hex = v.status?.[k];
+      if (!hex) continue;
+      for (const s of ['bg', 'bg_dark', 'bg_darker']) {
+        const surface = s === 'bg' ? bg : v.ui[s];
+        const r = contrast(hex, surface);
+        if (r < MIN) errors.push(`${tag}: status.${k} ${hex} is ${r.toFixed(2)}:1 against ${s} ${surface}`);
+      }
+      if (statusSeen.has(hex)) errors.push(`${tag}: status.${k} equals status.${statusSeen.get(hex)} (${hex})`);
+      statusSeen.set(hex, k);
     }
 
     // Selection is a surface, not text, but must be clearly visible.

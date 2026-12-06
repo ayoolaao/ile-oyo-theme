@@ -3,6 +3,7 @@
 // the palette; the highlighting rules only reference CSS variables, so code
 // blocks follow whichever variant (Alẹ́ / Ọ̀sán) is active.
 import { SYNTAX } from '../lib/syntax.mjs';
+import { STATUS_ROLES, statusColors } from '../lib/status.mjs';
 
 const OUT = 'themes/css';
 const ATTR = 'data-ile-theme';
@@ -17,6 +18,7 @@ const header = (palette, what) =>
 function tokens(v) {
   const t = {};
   for (const [k, hex] of Object.entries(v.palette)) t[k] = hex;
+  for (const [k, hex] of Object.entries(statusColors(v))) t[k.replace(/Bg$/, '-bg')] = hex;
   for (const [k, hex] of Object.entries(v.ui)) t[`ui-${k.replace(/_/g, '-')}`] = hex;
   for (const [k, hex] of Object.entries(v.other)) t[k.replace(/_/g, '-')] = hex;
   for (let i = 0; i < 16; i++) t[`ansi-${i}`] = v.ansi[`color${i}`];
@@ -155,6 +157,7 @@ function jsTokens(palette) {
       name: JSON.stringify(v.name),
       mode: JSON.stringify(v.mode),
       colors: v.palette,
+      status: statusColors(v),
       ui: Object.fromEntries(Object.entries(v.ui).map(([k, x]) => [camel(k), x])),
       ansi: Array.from({ length: 16 }, (_, i) => v.ansi[`color${i}`]),
       other: Object.fromEntries(Object.entries(v.other).map(([k, x]) => [camel(k), x])),
@@ -184,6 +187,11 @@ export interface IleOyoVariant {
   colors: {
 ${keys(v.palette)}
   };
+  /** Status colors and their tinted surfaces. Put fg
+   * text on a *Bg surface; the status color is for its border or icon. */
+  status: {
+${keys(statusColors(v))}
+  };
   ui: {
 ${keys(v.ui, camel)}
   };
@@ -195,6 +203,7 @@ ${keys(v.other, camel)}
 }
 
 export type SyntaxRole = ${Object.keys(SYNTAX).map((k) => `'${k}'`).join(' | ')};
+export type StatusRole = ${STATUS_ROLES.map((k) => `'${k}'`).join(' | ')};
 
 ${Object.keys(palette.variants).map((id) => `export declare const ${id}: IleOyoVariant;`).join('\n')}
 export declare const syntax: Record<SyntaxRole, keyof IleOyoVariant['colors']>;

@@ -4,6 +4,35 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
+## 0.3.0 (2026-12-05)
+
+Status colors, the Arcane theme, and store listing material.
+
+- **Arcane**: an application theme for the Arcane Docker manager
+  (`themes/arcane/`, `ile-oyo-arcane.json` in releases) with Ọ̀sán as light
+  mode and Alẹ́ as dark, with screenshots. Import it under Settings →
+  Appearance → Application Theme.
+- **Status colors**: error, warning, info and success are their own colors
+  in the palette, used by every theme. Success is a clearer leaf green
+  (Alẹ́ `#5DA44E`, Ọ̀sán `#246B11`) instead of the olive code green; Ọ̀sán's
+  warning is a little darker (`#7A5601`) so it stays readable on the darker UI
+  panels. Code colors don't change. **CSS** adds `--ile-error`,
+  `--ile-warning`, `--ile-info`, `--ile-success` and a tinted surface for each
+  (`--ile-error-bg`, …), with the same in Sass and in the JS tokens
+  (`ale.status`, `osan.status`, type `StatusRole`).
+- **Arcane**: primary buttons, focus rings and the logo are blue instead of
+  àlàárì red, so actions no longer look like Arcane's red delete and prune
+  buttons. Screenshots retaken.
+- **VS Code, JetBrains, Kate, Typora** (Ọ̀sán): warnings use the darker
+  warning color. **JetBrains IDE theme and Typora**: success (and Typora's
+  "tip" alerts) use the new green.
+- **Kate**: warnings (the Warning style and warning marks) are yellow instead
+  of orange, to match the other themes.
+- **JetBrains IDE theme**: a full description and per-version change notes in
+  the plugin, for its JetBrains Marketplace page.
+- **Chrome**: Chrome Web Store screenshots and promo tiles
+  (`assets/store/chrome/`, `npm run store:images`).
+
 ## 0.2.0 (2026-11-19)
 
 New apps; no color changes to the existing themes.

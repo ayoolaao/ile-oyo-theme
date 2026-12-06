@@ -81,6 +81,16 @@ XML
   <component name="NotificationConfiguration" showBalloons="false" />
 </application>
 XML
+  # No update checks, so an "Update <IDE>" button doesn't appear in the
+  # toolbar when a newer version is out.
+  cat > "$dir/config/options/updates.xml" <<XML
+<application>
+  <component name="UpdatesConfigurable">
+    <option name="CHECK_NEEDED" value="false" />
+    <option name="PLUGINS_CHECK_NEEDED" value="false" />
+  </component>
+</application>
+XML
   # Trust the scratch folder, so the IDE doesn't open it in safe mode.
   cat > "$dir/config/options/trusted-paths.xml" <<XML
 <application>

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import tokens, { ale, osan, syntax } from '../themes/css/ile-oyo-tokens.js';
 import { loadPalette } from '../scripts/lib/palette.mjs';
+import { statusColors } from '../scripts/lib/status.mjs';
 
 const palette = loadPalette();
 const camel = (k) => k.replace(/_(\w)/g, (_, c) => c.toUpperCase());
@@ -15,6 +16,9 @@ for (const [id, v] of Object.entries({ ale, osan })) {
     assert.deepEqual(v.ansi, Array.from({ length: 16 }, (_, i) => p.ansi[`color${i}`]));
     assert.deepEqual(v.other, Object.fromEntries(Object.entries(p.other).map(([k, x]) => [camel(k), x])));
     assert.equal(v.mode, p.mode);
+  });
+  test(`${id}: status colors match the status roles`, () => {
+    assert.deepEqual(v.status, statusColors(p));
   });
 }
 

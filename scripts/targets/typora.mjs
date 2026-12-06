@@ -59,6 +59,10 @@ export function colors(v) {
     blue: p.blue,
     purple: p.purple,
     pink: p.pink,
+    error: v.status.error,
+    warning: v.status.warning,
+    info: v.status.info,
+    success: v.status.success,
     keyword: role('keyword'),
     function: role('function'),
     string: role('string'),
@@ -80,8 +84,10 @@ export const TEXT_PAIRS = [
   ['fg', 'selection'], ['fg', 'searchHit'], ['muted', 'bg'], ['muted', 'sidebar'], ['muted', 'float'],
   ['link', 'bg'], ['quote', 'bg'], ['comment', 'surface'], ['markText', 'mark'],
   ...['keyword', 'function', 'string', 'number', 'type', 'parameter', 'property', 'tag', 'regex', 'link2',
-    'headingCode', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink'].map((c) => [c, 'surface']),
-  ...['red', 'green', 'yellow', 'blue', 'purple', 'orange', 'link', 'headingCode', 'keyword'].map((c) => [c, 'bg']),
+    'headingCode', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink',
+    'error', 'warning', 'info', 'success'].map((c) => [c, 'surface']),
+  ...['red', 'green', 'yellow', 'blue', 'purple', 'orange', 'link', 'headingCode', 'keyword',
+    'error', 'warning', 'info', 'success'].map((c) => [c, 'bg']),
 ];
 
 // CodeMirror token class → color name (and style), for code blocks.
@@ -112,7 +118,7 @@ export const CODE = {
   bracket: 'fg',
   negative: 'red',
   positive: 'green',
-  error: 'red',
+  error: 'error',
   em: 'fg italic',
   strong: 'fg bold',
   strikethrough: 'fg strike',
@@ -259,16 +265,16 @@ code, tt, kbd {
 }
 kbd { border: 1px solid ${c.border}; box-shadow: inset 0 -1px 0 ${c.border}; }
 #write pre.md-meta-block { background: ${c.surface}; color: ${c.comment}; border-radius: 6px; }
-.md-alert-text-note { color: ${c.blue}; }
-.md-alert-text-tip { color: ${c.green}; }
+.md-alert-text-note { color: ${c.info}; }
+.md-alert-text-tip { color: ${c.success}; }
 .md-alert-text-important { color: ${c.purple}; }
-.md-alert-text-warning { color: ${c.yellow}; }
-.md-alert-text-caution { color: ${c.red}; }
-.md-alert-note { border-left-color: ${c.blue}; }
-.md-alert-tip { border-left-color: ${c.green}; }
+.md-alert-text-warning { color: ${c.warning}; }
+.md-alert-text-caution { color: ${c.error}; }
+.md-alert-note { border-left-color: ${c.info}; }
+.md-alert-tip { border-left-color: ${c.success}; }
 .md-alert-important { border-left-color: ${c.purple}; }
-.md-alert-warning { border-left-color: ${c.yellow}; }
-.md-alert-caution { border-left-color: ${c.red}; }
+.md-alert-warning { border-left-color: ${c.warning}; }
+.md-alert-caution { border-left-color: ${c.error}; }
 .md-toc-item { color: ${c.link}; }
 .md-inline-math svg { color: ${c.fg}; }
 

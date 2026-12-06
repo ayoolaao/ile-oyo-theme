@@ -1,4 +1,4 @@
-/* Ilé-Ọ̀yọ́ JS token types v0.2.0
+/* Ilé-Ọ̀yọ́ JS token types v0.3.0
  * Generated from palette/ile-oyo.json by `npm run build`. Do not edit by hand. */
 
 export interface IleOyoVariant {
@@ -18,6 +18,18 @@ export interface IleOyoVariant {
     purple: string;
     pink: string;
   };
+  /** Status colors and their tinted surfaces. Put fg
+   * text on a *Bg surface; the status color is for its border or icon. */
+  status: {
+    error: string;
+    errorBg: string;
+    warning: string;
+    warningBg: string;
+    info: string;
+    infoBg: string;
+    success: string;
+    successBg: string;
+  };
   ui: {
     bgDarker: string;
     bgDark: string;
@@ -36,6 +48,7 @@ export interface IleOyoVariant {
 }
 
 export type SyntaxRole = 'keyword' | 'function' | 'string' | 'number' | 'type' | 'parameter' | 'property' | 'tag' | 'regex' | 'comment' | 'variable' | 'punctuation' | 'link' | 'deleted' | 'inserted' | 'changed' | 'heading' | 'emphasis' | 'strong';
+export type StatusRole = 'error' | 'warning' | 'info' | 'success';
 
 export declare const ale: IleOyoVariant;
 export declare const osan: IleOyoVariant;

@@ -1,4 +1,4 @@
-/* Ilé-Ọ̀yọ́ JS tokens v0.2.0
+/* Ilé-Ọ̀yọ́ JS tokens v0.3.0
  * Generated from palette/ile-oyo.json by `npm run build`. Do not edit by hand. */
 
 export const ale = {
@@ -17,6 +17,16 @@ export const ale = {
     "blue": "#6E9DF5",
     "purple": "#BA83A5",
     "pink": "#E86A8F"
+  },
+  status: {
+    "error": "#EC6C64",
+    "errorBg": "#393550",
+    "warning": "#DAA520",
+    "warningBg": "#373D45",
+    "info": "#6E9DF5",
+    "infoBg": "#273C65",
+    "success": "#5DA44E",
+    "successBg": "#243D4C"
   },
   ui: {
     "bgDarker": "#0F1F3C",
@@ -67,6 +77,16 @@ export const osan = {
     "blue": "#35589D",
     "purple": "#6B3A5A",
     "pink": "#A12854"
+  },
+  status: {
+    "error": "#A52A2A",
+    "errorBg": "#E8CAB6",
+    "warning": "#7A5601",
+    "warningBg": "#E2D1AF",
+    "info": "#35589D",
+    "infoBg": "#D8D1C7",
+    "success": "#246B11",
+    "successBg": "#D5D4B2"
   },
   ui: {
     "bgDarker": "#E4D6BE",

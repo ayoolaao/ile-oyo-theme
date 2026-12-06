@@ -45,6 +45,7 @@ Avoid attributing the palette to *adire*: it is associated with Abẹ́òkúta, 
 | Kate | `themes/kate/` | `kate.mjs` | one `.theme` each | GitHub Releases |
 | Terminal.app | `themes/terminal/` | `terminal.mjs` | one `.terminal` profile each | GitHub Releases |
 | Typora | `themes/typora/` | `typora.mjs` | one theme `.css` each | GitHub Releases |
+| Arcane | `themes/arcane/` | `arcane.mjs` | both in one application theme (`.json`) | GitHub Releases, imported in Arcane's settings |
 | Zsh | `themes/zsh/` | `zsh.mjs` | one `.zsh` (zsh-syntax-highlighting) and one `.ini` (fast-syntax-highlighting) each | GitHub Releases |
 
 Generators live in `scripts/targets/`. More apps are planned for v0.2
@@ -57,6 +58,7 @@ palette/ile-oyo.json           the only place colors are defined (both variants)
 
 scripts/lib/palette.mjs        load + validate (rules below); shared by check and build
 scripts/lib/syntax.mjs         syntax roles (below), shared by every code-coloring target
+scripts/lib/status.mjs         status colors and their tints (below), for every target that shows status
 scripts/lib/changelog.mjs      reads one version's CHANGELOG entry
 scripts/check-palette.mjs      npm run check
 scripts/build.mjs              npm run build: validate, then run every target
@@ -64,6 +66,7 @@ scripts/targets/<name>.mjs     one generator per app; returns [{ path, contents 
 scripts/release.mjs            npm run release:dist: every release file into dist/
 scripts/preview.mjs            npm run preview (local HTML, git-ignored preview/)
 scripts/icon.mjs               npm run icon: renders assets/icon/icon.svg to the VS Code and Chrome icons
+scripts/store-images.mjs       npm run store:images: Chrome Web Store screenshots and promo tiles (assets/store/chrome/)
 
 scripts/screenshot-vscode.mjs  npm run screenshot:vscode (real VS Code; sample in scripts/screenshot/sample/)
 scripts/screenshot-iterm.sh    npm run screenshot:iterm (real iTerm2, temporary dynamic profiles)
@@ -73,6 +76,7 @@ scripts/vendor-islands.mjs     node scripts/vendor-islands.mjs: snapshot of the 
 scripts/screenshot-terminal.sh npm run screenshot:terminal (real Terminal.app; preferences restored)
 scripts/screenshot-xcode.sh    npm run screenshot:xcode -- ale|osan (real Xcode; theme picked by hand)
 scripts/screenshot-firefox.sh  npm run screenshot:firefox -- ale|osan (real Firefox; theme loaded by hand)
+scripts/screenshot-arcane.mjs  npm run screenshot:arcane (real Arcane in a throwaway Docker container, headless Chrome)
 scripts/screenshot-chrome.mjs  npm run screenshot:chrome (real Chrome, throwaway profile)
 scripts/screenshot-kate.sh     npm run screenshot:kate (real Kate; settings restored afterwards)
 scripts/screenshot-typora.sh   npm run screenshot:typora (real Typora; sample in scripts/screenshot/sample-markdown/)
@@ -100,6 +104,7 @@ Borrowed from Dracula, per variant:
 
 - `palette`: bg, fg, selection, comment, and the syntax accents
   (red, orange, yellow, green, cyan, blue, purple, pink)
+- `status`: error, warning, info, success (see Status colors)
 - `ui`: background scale (bg_darker → bg_lighter, float) and `muted`, the
   secondary UI text color (inactive tabs, descriptions, placeholders)
 - `ansi`: color0–color15 for terminals
@@ -113,6 +118,9 @@ pass (target 4.6:1, so hex rounding can't drop it below 4.5). Stored as hex.
 
 - **Contrast:** every text color (fg, comment, each accent) must reach
   **4.5:1** against its variant's `bg` (WCAG 2.1 AA).
+- **Status colors:** `status` has exactly error, warning, info and success,
+  no two alike, each 4.5:1 or more against `bg`, `ui.bg_dark` and
+  `ui.bg_darker`.
 - **ANSI contrast:** colors 1–6, 8 and 9–14 must reach 4.5:1 in both variants.
   Black and white swap roles by mode: in Alẹ́ (dark), white (7, 15) is text and
   black (0) is exempt; in Ọ̀sán (light), black (0) is text and white (7, 15) is
@@ -148,6 +156,40 @@ bold: heading, strong).
 | tag | pink | heading | purple |
 | regex | red | emphasis / strong | yellow / orange |
 
+## Status colors
+
+What error, warning, info and success look like. Their values are in
+`palette/ile-oyo.json` under each variant's `status`, read through
+`statusColors` in `scripts/lib/status.mjs` by every target that shows status
+(CSS, VS Code, JetBrains, Kate, Typora). They start from the accents and stay
+separate from them, so status can be clearer without changing code colors:
+
+| Status | Alẹ́ | Ọ̀sán | Seen as |
+| ------ | --- | ---- | ------- |
+| error | `#EC6C64` (= red) | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
+| warning | `#DAA520` (= yellow) | `#7A5601` (yellow, darker) | warnings, Typora "warning" alerts |
+| info | `#6E9DF5` (= blue) | `#35589D` (= blue) | info markers, Typora "note" alerts |
+| success | `#5DA44E` | `#246B11` | success, Typora "tip" alerts |
+
+Success is a leaf green (OKLCH hue 140, chroma 0.14), not the olive code
+`green` (hue 117, chroma 0.074), which read too dull for "passed" or
+"running" (decided 2026-11-29; the candidates are in the private notes). Status
+colors are UI text as well as code text (status bars, panels), so like
+`ui.muted` they must pass on `bg`, `bg_dark` and `bg_darker`. That is why
+Ọ̀sán's warning and success are darker than a 4.6:1-on-`bg` color would be:
+same hue, lightness moved (warning also loses a little chroma to stay in
+sRGB).
+
+Each status also has a tinted surface for banners, badges and alerts: the
+status color at 15% over `bg`. It carries `fg` text (8.9:1 or more); the
+status color on it is for the border or icon (3:1 or more, WCAG 1.4.11), not
+for text. At 15% the success and warning tints look alike, so the border,
+title or icon has to say which is which. `tests/status.test.mjs` checks the
+tints and that every target uses the status colors.
+
+Àlàárì red stays the error color; actions use blue (VS Code, JetBrains,
+Arcane), so a primary button never looks like an error.
+
 ## Target: iTerm2
 
 One preset per variant: `themes/iterm/Ile-Oyo-Ale.itermcolors` and
@@ -171,10 +213,10 @@ Files in `themes/css/`:
 
 | File | Contents |
 | ---- | -------- |
-| `ile-oyo.css` | `--ile-*` variables for both variants |
+| `ile-oyo.css` | `--ile-*` variables for both variants, including status (`--ile-error`, `--ile-error-bg`, …) |
 | `ile-oyo-highlight.css` | Prism + highlight.js token rules and Shiki `--shiki-*` variables, all via `--ile-*` |
 | `_ile-oyo.scss` | `$ile-<variant>-<token>` (all `!default`), maps `$ile-ale`, `$ile-osan`, `$ile-oyo` |
-| `ile-oyo-tokens.js`, `.d.ts` | ES module: `ale`, `osan`, `syntax`, default export |
+| `ile-oyo-tokens.js`, `.d.ts` | ES module: `ale`, `osan` (each with `status`), `syntax`, `status`, default export |
 
 Variant selection: Ọ̀sán by default, Alẹ́ under `prefers-color-scheme: dark`;
 `data-ile-theme="ale" | "osan"` on any element overrides it for that subtree.
@@ -196,7 +238,7 @@ editor and active tab on `bg`; widgets, menus and notifications on
 | ---- | ----- |
 | Brand accent: active tab/panel/activity border, badges, progress, peek border | red (àlàárì) |
 | Buttons, links, info | blue |
-| Errors / warnings | red / yellow |
+| Errors / warnings / info | `status` error / warning / info |
 | Secondary text | `ui.muted` |
 | Selection, active list item | `selection` |
 | Git: modified, added/untracked, deleted, conflict, ignored | orange, green, red, pink, `comment` |
@@ -282,6 +324,11 @@ which the theme names in `editorScheme`. No Gradle: `scripts/release.mjs`
 zips the folder into `ile-oyo-jetbrains-<version>.jar`. `since-build` is 253
 (2025.3), the first release with Islands.
 
+`plugin.xml` also carries the JetBrains Marketplace text: `<description>` (the
+store page) and `<change-notes>` for this version, made from the CHANGELOG
+entry for the palette version, keeping only the bullets that mention
+JetBrains. So a CHANGELOG edit to the current entry needs `npm run build`.
+
 Each theme's `parentTheme` is Islands Dark or Islands Light, and `colors`
 redefines Islands' named colors by role (`text-*`, `editor-bg`,
 `tool-window-bg`, `main-window-bg`, `popup-bg`, `control-*`, `accent-*`,
@@ -307,7 +354,8 @@ One KSyntaxHighlighting color theme (JSON) per variant in `themes/kate/`
 Each text style maps to a syntax role; KDE-only styles: Variable (shell and
 PHP `$variables`) and CommentVar use the parameter color, preprocessor and
 attributes orange (as in Xcode), escapes pink, regular expressions red,
-TODO/FIXME (Alert) bold red. Every color is opaque, because Qt reads alpha as
+TODO/FIXME (Alert) bold red. Information, Warning and Error (and the warning and
+error marks) use the status colors. Every color is opaque, because Qt reads alpha as
 `#AARRGGBB`: the current line, search, replace and bracket highlights are
 palette colors blended onto the background (`blend` in
 `scripts/lib/palette.mjs`), with the same strengths as the VS Code theme.
@@ -365,6 +413,39 @@ colors and 4.5:1; where zsh is installed it also runs `zsh -n`, sources the
 file, and loads the `.ini` with the real `fast-theme` (throwaway work dir)
 expecting no missing or unparsed styles.
 
+## Target: Arcane
+
+One application theme for the Arcane Docker manager in
+`themes/arcane/ile-oyo.json` (`scripts/targets/arcane.mjs`), in the format
+Arcane's Import theme dialog accepts: `id` `custom-ile-oyo` (set explicitly;
+Arcane would slug the accented name into hyphens), `name`, `description`, and
+`light` (Ọ̀sán) and `dark` (Alẹ́) palettes of the 33 shadcn-style tokens in
+Arcane's `THEME_TOKENS`. Arcane switches between them with its own light/dark
+mode. Primary, the focus rings and the logo are blue, as in VS Code and the
+JetBrains IDE theme: with red primary buttons, actions and Arcane's own red
+destructive buttons looked alike (decided 2026-11-29). `sidebar-primary` stays
+àlàárì red, though Arcane's dashboard doesn't show it. Borders and inputs are the
+translucent `other.non_text`; syntax colors follow the syntax roles
+(operators share keyword pink). Every other color is opaque and from the
+palette; only `glass-shadow-color` is not (a black or ẹtù-tinted shadow).
+
+The accents are tuned to 4.6:1 on `bg`, so in Alẹ́ every surface that carries
+colored or muted text sits darker than `bg` (cards `ui.bg_dark`, sidebar
+`ui.bg_darker`); lighter cards dropped them to about 4:1. Ọ̀sán's cards are
+lighter (`ui.bg_light`). Surfaces stay opaque: translucent ones (as in
+Arcane's built-in themes) looked the same in Arcane 3.1.1, because its
+components add their own alpha and, over a backdrop image, dark mode paints
+the shell a fixed color.
+
+`tests/arcane.test.mjs` checks the token list (copied from Arcane, dated), the
+id and name against Arcane's importer rules, `#RRGGBB(AA)` colors from the
+palette, and 4.5:1 for 27 text/surface pairs per variant.
+`npm run screenshot:arcane` runs a pinned Arcane image in a throwaway Docker
+container (localhost only, own volume, removed afterwards), saves the theme
+through Arcane's API so its own validation runs, and captures the dashboard
+with headless Chrome. Built-in inclusion upstream (a PR to
+getarcaneapp/arcane) is a possible later step.
+
 ## Tooling
 
 Node.js (installed via nvm). Dev dependencies, pinned exactly: `sass` 1.83.0
@@ -392,12 +473,12 @@ have a dated entry for it, `## <version> (YYYY-MM-DD)` (`tests/versions.test.mjs
 | `npm run check` | Enforces the palette rules; non-zero exit on failure |
 | `npm run build` | Validates, then writes every target's files |
 | `npm run build -- --check` | Fails if a committed generated file is out of date |
-| `npm test` | `check` and `build -- --check`, plus the `node --test` suites (JS tokens, VS Code, Xcode, Firefox, Chrome, Kate, Zsh, Terminal.app, Typora, JetBrains, JetBrains IDE theme, versions), the Sass compile (`tests/use.scss`), the `.d.ts` type-check (`tests/use.ts`), and `web-ext lint` on the Firefox theme |
+| `npm test` | `check` and `build -- --check`, plus the `node --test` suites (JS tokens, VS Code, Xcode, Firefox, Chrome, Kate, Zsh, Terminal.app, Typora, JetBrains, JetBrains IDE theme, Arcane, versions), the Sass compile (`tests/use.scss`), the `.d.ts` type-check (`tests/use.ts`), and `web-ext lint` on the Firefox theme |
 | `npm run lint:firefox` | Mozilla's add-on linter on `themes/firefox`, warnings as errors |
 | `npm run package:vscode` | Tests, then `dist/ile-oyo-theme-<version>.vsix` |
 | `npm run pack:css` | Tests, then `npm pack --dry-run` of `themes/css` |
-| `npm run release:dist` | Tests, then every release file into `dist/`: `.vsix`, npm `.tgz`, both `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme`, the Firefox `.zip`, both Chrome `.zip`s, both Kate `.theme` files, both Typora `.css` files, the Zsh `.zsh` and `.ini` files, `release-notes.md` (CHANGELOG entry, install lines, SHA-256) |
-| `npm run screenshot:vscode`, `screenshot:iterm`, `screenshot:jetbrains` (`-- open\|capture ale\|osan`), `screenshot:jetbrains-theme`, `screenshot:terminal`, `screenshot:chrome`, `screenshot:kate`, `screenshot:typora`, `screenshot:zsh`, `screenshot:xcode` and `screenshot:firefox` (`-- ale\|osan`) | Retake the README screenshots (macOS) |
+| `npm run release:dist` | Tests, then every release file into `dist/`: `.vsix`, npm `.tgz`, both `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme`, the Firefox `.zip`, both Chrome `.zip`s, both Kate `.theme` files, both Typora `.css` files, the Zsh `.zsh` and `.ini` files, `ile-oyo-arcane.json`, `release-notes.md` (CHANGELOG entry, install lines, SHA-256) |
+| `npm run screenshot:vscode`, `screenshot:iterm`, `screenshot:jetbrains` (`-- open\|capture ale\|osan`), `screenshot:jetbrains-theme`, `screenshot:terminal`, `screenshot:chrome`, `screenshot:kate`, `screenshot:typora`, `screenshot:zsh`, `screenshot:arcane`, `screenshot:xcode` and `screenshot:firefox` (`-- ale\|osan`) | Retake the README screenshots (macOS; `screenshot:arcane` also needs Docker) |
 | `npm run preview` | Builds `preview/index.html` from the palette and opens it |
 | `npm run preview -- --compare <file>` | Side-by-side with another palette (either format) → `preview/compare.html` |
 
@@ -423,7 +504,7 @@ Connect), so no publishing tokens exist anywhere.
      until you approve it with 2FA (`npm stage approve <id>`, or Staged
      Packages on npmjs.com);
    - **github-release**: the GitHub Release with the `.vsix`, the
-     `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme` files, the JetBrains plugin `.jar`, the Firefox and Chrome `.zip`s, the Kate, Typora and Zsh files and `release-notes.md`, only after both stores succeed.
+     `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme` files, the JetBrains plugin `.jar`, the Firefox and Chrome `.zip`s, the Kate, Typora and Zsh files, `ile-oyo-arcane.json` and `release-notes.md`, only after both stores succeed.
 
 The publish jobs run in the `release` environment, which can require approval
 before they start. Trusted Publishing policies name this repository,

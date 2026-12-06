@@ -1,4 +1,4 @@
-/* Ilé-Ọ̀yọ́ CSS variables v0.2.0
+/* Ilé-Ọ̀yọ́ CSS variables v0.3.0
  * Generated from palette/ile-oyo.json by `npm run build`. Do not edit by hand. */
 
 /* Usage
@@ -21,6 +21,14 @@
   --ile-blue: #35589D;
   --ile-purple: #6B3A5A;
   --ile-pink: #A12854;
+  --ile-error: #A52A2A;
+  --ile-error-bg: #E8CAB6;
+  --ile-warning: #7A5601;
+  --ile-warning-bg: #E2D1AF;
+  --ile-info: #35589D;
+  --ile-info-bg: #D8D1C7;
+  --ile-success: #246B11;
+  --ile-success-bg: #D5D4B2;
   --ile-ui-bg-darker: #E4D6BE;
   --ile-ui-bg-dark: #EEDDC2;
   --ile-ui-bg-light: #F3EDE4;
@@ -63,6 +71,14 @@
     --ile-blue: #6E9DF5;
     --ile-purple: #BA83A5;
     --ile-pink: #E86A8F;
+    --ile-error: #EC6C64;
+    --ile-error-bg: #393550;
+    --ile-warning: #DAA520;
+    --ile-warning-bg: #373D45;
+    --ile-info: #6E9DF5;
+    --ile-info-bg: #273C65;
+    --ile-success: #5DA44E;
+    --ile-success-bg: #243D4C;
     --ile-ui-bg-darker: #0F1F3C;
     --ile-ui-bg-dark: #152540;
     --ile-ui-bg-light: #253550;
@@ -105,6 +121,14 @@
   --ile-blue: #6E9DF5;
   --ile-purple: #BA83A5;
   --ile-pink: #E86A8F;
+  --ile-error: #EC6C64;
+  --ile-error-bg: #393550;
+  --ile-warning: #DAA520;
+  --ile-warning-bg: #373D45;
+  --ile-info: #6E9DF5;
+  --ile-info-bg: #273C65;
+  --ile-success: #5DA44E;
+  --ile-success-bg: #243D4C;
   --ile-ui-bg-darker: #0F1F3C;
   --ile-ui-bg-dark: #152540;
   --ile-ui-bg-light: #253550;

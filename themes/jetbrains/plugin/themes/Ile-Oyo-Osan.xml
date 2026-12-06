@@ -1,4 +1,4 @@
-<!-- Ilé-Ọ̀yọ́ Ọ̀sán (afternoon, light) v0.2.0
+<!-- Ilé-Ọ̀yọ́ Ọ̀sán (afternoon, light) v0.3.0
      Generated from palette/ile-oyo.json by `npm run build`. Do not edit by hand. -->
 <scheme name="Ilé-Ọ̀yọ́ Ọ̀sán" version="142" parent_scheme="Default">
   <metaInfo>
@@ -285,9 +285,9 @@
     </option>
     <option name="WARNING_ATTRIBUTES">
       <value>
-        <option name="EFFECT_COLOR" value="876002" />
+        <option name="EFFECT_COLOR" value="7A5601" />
         <option name="EFFECT_TYPE" value="2" />
-        <option name="ERROR_STRIPE_COLOR" value="876002" />
+        <option name="ERROR_STRIPE_COLOR" value="7A5601" />
       </value>
     </option>
     <option name="INFO_ATTRIBUTES">
