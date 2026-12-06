@@ -29,6 +29,8 @@ theme looks is a minor version; a fix that doesn't is a patch.
   The `.xccolortheme` files stay for Xcode 26 and earlier.
 - **Chrome**: both themes are on the Chrome Web Store
   ([Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp), [Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh)).
+- **JetBrains**: the IDE theme plugin is on the
+  [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37107-ile-oyo) as "Ile-Oyo".
 - **Chrome, Firefox, JetBrains**: the release workflow now publishes new
   versions to the Chrome Web Store, addons.mozilla.org and the JetBrains
   Marketplace (`scripts/publish-store.mjs`), signing the JetBrains plugin.
