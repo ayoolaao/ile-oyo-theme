@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.jazzykid.ile-oyo-theme</id>
   <name>Ile-Oyo</name>
-  <version>0.3.1</version>
+  <version>0.3.2</version>
   <vendor url="https://github.com/ayoolaao/ile-oyo-theme">JazzyKid</vendor>
   <description><![CDATA[
     <p>Ile-Oyo is a color theme for the whole IDE, in dark and light. Its
@@ -22,8 +22,10 @@
     <p>Also for VS Code, Xcode, Chrome, Firefox, iTerm2, Terminal.app, Kate, Typora, Zsh, Arcane and the web: <a href="https://github.com/ayoolaao/ile-oyo-theme">github.com/ayoolaao/ile-oyo-theme</a>.</p>
   ]]></description>
   <change-notes><![CDATA[
-    <p><b>0.3.1</b></p>
-    <p>No changes to the JetBrains theme in this version.</p>
+    <p><b>0.3.2</b></p>
+    <ul>
+      <li><b>JetBrains IDE theme</b>: the plugin is named Ile-Oyo, by JazzyKid, because the JetBrains Marketplace only accepts plain ASCII letters in plugin names. Its description starts in plain ASCII too, and its change notes cover the last three versions with JetBrains changes. The theme names in the IDE (Ilé-Ọ̀yọ́ Alẹ́, Ilé-Ọ̀yọ́ Ọ̀sán) don't change.</li>
+    </ul>
     <p><b>0.3.0</b></p>
     <ul>
       <li><b>VS Code, JetBrains, Kate, Typora</b> (Ọ̀sán): warnings use the darker warning color. <b>JetBrains IDE theme and Typora</b>: success (and Typora's "tip" alerts) use the new green.</li>
