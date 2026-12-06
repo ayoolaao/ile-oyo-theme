@@ -41,7 +41,7 @@ Avoid attributing the palette to *adire*: it is associated with Abẹ́òkúta, 
 | Firefox | `themes/firefox/` | `firefox.mjs` | one theme, switches with the system | addons.mozilla.org (coming), GitHub Releases |
 | Chrome | `themes/chrome/` | `chrome.mjs` | one theme extension each | Chrome Web Store (items `megdpgmgcpemjlpblgipchjjhmepmahp`, `pphaaicagihjojehmboaeejbjifclpmh`), GitHub Releases |
 | JetBrains | `themes/jetbrains/` | `jetbrains.mjs` | one `.icls` editor scheme each | GitHub Releases |
-| JetBrains IDE theme | `themes/jetbrains/plugin/` | `jetbrains-theme.mjs` | two themes in one plugin (`.jar`) | GitHub Releases (Marketplace later) |
+| JetBrains IDE theme | `themes/jetbrains/plugin/` | `jetbrains-theme.mjs` | two themes in one plugin (`.jar`) | JetBrains Marketplace (plugin 37107, "Ile-Oyo"), GitHub Releases |
 | Kate | `themes/kate/` | `kate.mjs` | one `.theme` each | GitHub Releases |
 | Terminal.app | `themes/terminal/` | `terminal.mjs` | one `.terminal` profile each | GitHub Releases |
 | Typora | `themes/typora/` | `typora.mjs` | one theme `.css` each | GitHub Releases |

@@ -15,13 +15,18 @@ forms:
 
 ![Ilé-Ọ̀yọ́ Ọ̀sán IDE theme in WebStorm](../../assets/screenshots/jetbrains-theme-osan.png)
 
-1. Download `ile-oyo-jetbrains-<version>.jar` from
-   [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases).
-2. In the IDE, open **Settings → Plugins**, click the **⚙** (gear) →
-   **Install Plugin from Disk…** and select the `.jar`.
-3. In **Settings → Appearance & Behavior → Appearance → Theme**, pick
+1. In the IDE, open **Settings → Plugins → Marketplace**, search for
+   **Ile-Oyo** and click **Install**. Or install it from the
+   [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/37107-ile-oyo).
+2. In **Settings → Appearance & Behavior → Appearance → Theme**, pick
    **Ilé-Ọ̀yọ́ Alẹ́** or **Ilé-Ọ̀yọ́ Ọ̀sán**. The matching editor scheme comes
    with it.
+
+Or install from disk, for example to try a version before it reaches the
+Marketplace: download `ile-oyo-jetbrains-<version>.jar` from
+[GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases), then in
+**Settings → Plugins** click the **⚙** (gear) → **Install Plugin from Disk…**
+and select the `.jar`.
 
 The theme builds on JetBrains' Islands look and changes only colors: shapes,
 spacing and icons stay JetBrains'. The islands (editor, tool windows,

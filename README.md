@@ -32,13 +32,13 @@ The palette started as the Ilé-Ọ̀yọ́ preset on [ayoola.io](https://ayoola
 | Terminal.app | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/terminal/) |
 | Typora | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/typora/) |
 | Firefox | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/firefox/) (addons.mozilla.org coming soon) |
-| JetBrains IDEs (IDE theme plugin and editor schemes) | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/jetbrains/) |
+| JetBrains IDEs (IDE theme plugin and editor schemes) | [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37107-ile-oyo) · [details](themes/jetbrains/) |
 | iTerm2 | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/iterm/) |
 | Visual Studio Code | [Marketplace](https://marketplace.visualstudio.com/items?itemName=jazzykid.ile-oyo-theme) · [details](themes/vscode/) |
 | Xcode | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/xcode/) |
 | Zsh (zsh-syntax-highlighting, fast-syntax-highlighting) | [GitHub Releases](https://github.com/ayoolaao/ile-oyo-theme/releases) · [details](themes/zsh/) |
 
-More are on the way: Notepad++ and a JetBrains Marketplace listing.
+More are on the way: Notepad++.
 
 ## How it works
 
