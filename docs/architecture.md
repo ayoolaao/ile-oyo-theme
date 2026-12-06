@@ -325,9 +325,15 @@ zips the folder into `ile-oyo-jetbrains-<version>.jar`. `since-build` is 253
 (2025.3), the first release with Islands.
 
 `plugin.xml` also carries the JetBrains Marketplace text: `<description>` (the
-store page) and `<change-notes>` for this version, made from the CHANGELOG
-entry for the palette version, keeping only the bullets that mention
-JetBrains. So a CHANGELOG edit to the current entry needs `npm run build`.
+store page) and `<change-notes>`, made from the CHANGELOG entries from the
+palette version back, keeping only the bullets that mention JetBrains, until
+three versions with such bullets are shown. So a CHANGELOG edit needs
+`npm run build`. The Marketplace checks the descriptor (JetBrains'
+intellij-plugin-verifier): the plugin name may only use ASCII letters, digits,
+spaces and `.,+_-/:()#'&[]|`, and the description must start with 40 ASCII
+characters. So the plugin is named `Ile-Oyo` (vendor `JazzyKid`) and its
+description opens in plain ASCII; the theme names in the IDE keep the Yoruba
+marks. Tests apply the same two rules.
 
 Each theme's `parentTheme` is Islands Dark or Islands Light, and `colors`
 redefines Islands' named colors by role (`text-*`, `editor-bg`,

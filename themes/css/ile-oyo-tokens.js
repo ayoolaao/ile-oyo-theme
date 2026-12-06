@@ -1,4 +1,4 @@
-/* Ilé-Ọ̀yọ́ JS tokens v0.3.1
+/* Ilé-Ọ̀yọ́ JS tokens v0.3.2
  * Generated from palette/ile-oyo.json by `npm run build`. Do not edit by hand. */
 
 export const ale = {

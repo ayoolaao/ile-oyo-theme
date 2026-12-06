@@ -4,6 +4,16 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
+## 0.3.2 (2026-12-06)
+
+No color changes.
+
+- **JetBrains IDE theme**: the plugin is named Ile-Oyo, by JazzyKid, because
+  the JetBrains Marketplace only accepts plain ASCII letters in plugin names.
+  Its description starts in plain ASCII too, and its change notes cover the
+  last three versions with JetBrains changes. The theme names in the IDE
+  (Ilé-Ọ̀yọ́ Alẹ́, Ilé-Ọ̀yọ́ Ọ̀sán) don't change.
+
 ## 0.3.1 (2026-12-05)
 
 No color changes.
