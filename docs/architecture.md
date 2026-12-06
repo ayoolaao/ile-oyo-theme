@@ -64,6 +64,7 @@ scripts/check-palette.mjs      npm run check
 scripts/build.mjs              npm run build: validate, then run every target
 scripts/targets/<name>.mjs     one generator per app; returns [{ path, contents }]
 scripts/release.mjs            npm run release:dist: every release file into dist/
+scripts/publish-store.mjs      release workflow: Chrome Web Store, AMO and JetBrains Marketplace uploads (--check: read-only)
 scripts/preview.mjs            npm run preview (local HTML, git-ignored preview/)
 scripts/icon.mjs               npm run icon: renders assets/icon/icon.svg to the VS Code and Chrome icons
 scripts/store-images.mjs       npm run store:images: Chrome Web Store screenshots and promo tiles (assets/store/chrome/)
@@ -512,6 +513,12 @@ Connect), so no publishing tokens exist anywhere.
    - **github-release**: the GitHub Release with the `.vsix`, the
      `.itermcolors`, `.terminal`, `.icls` and `.xccolortheme` files, the JetBrains plugin `.jar`, the Firefox and Chrome `.zip`s, the Kate, Typora and Zsh files, `ile-oyo-arcane.json` and `release-notes.md`, only after both stores succeed.
 
+   - **publish-chrome**, **publish-firefox**, **publish-jetbrains**: submit
+     the same files to the Chrome Web Store (both items), addons.mozilla.org
+     and the JetBrains Marketplace with `scripts/publish-store.mjs`. Each store
+     then reviews the version. The GitHub Release doesn't wait for these, so
+     a store outage can't hold up a release: rerun the failed job.
+
 The publish jobs run in the `release` environment, which can require approval
 before they start. Trusted Publishing policies name this repository,
 `release.yml` and the `release` environment:
@@ -521,6 +528,45 @@ before they start. Trusted Publishing policies name this repository,
   Actions), with "Allow npm publish" and "Allow npm dist-tag" left unchecked
   (stage-only). Publishing access: "Require two-factor authentication and
   disallow tokens".
+
+### Store publishing
+
+The first version of each store item was uploaded by hand (the APIs can only
+update an item). After that the release workflow publishes:
+
+- **Chrome Web Store** (API v2): no stored key. `google-github-actions/auth`
+  trades the job's GitHub OIDC token for a 10-minute access token of the
+  service account `chrome-publisher@ile-oyo-publish.iam.gserviceaccount.com`
+  (Google Cloud project `ile-oyo-publish`), which is linked to the publisher
+  in the Developer Dashboard (Account). The Workload Identity pool `github`
+  only accepts this repository (by its numeric id) in the `release`
+  environment. Uploads each zip, then publishes it for review.
+- **addons.mozilla.org** (API v5): uploads the built zip, waits for
+  validation, then creates the listed version from it (it keeps the previous
+  version's license). AMO only offers API keys.
+- **JetBrains Marketplace**: signs the jar with the maintainer's key and
+  certificate (`marketplace-zip-signer`, pinned by checksum), verifies it,
+  then uploads it with a Marketplace token.
+
+`release` environment settings (Settings → Environments → release):
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Variable | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/<number>/locations/global/workloadIdentityPools/github/providers/ile-oyo-theme` |
+| Variable | `GCP_SERVICE_ACCOUNT` | the service account email |
+| Variable | `CHROME_PUBLISHER_ID`, `CHROME_ITEM_ALE`, `CHROME_ITEM_OSAN` | from the Developer Dashboard |
+| Secret | `AMO_API_KEY`, `AMO_API_SECRET` | AMO Developer Hub → Manage API Keys |
+| Secret | `JETBRAINS_TOKEN` | Marketplace → My Tokens |
+| Secret | `JETBRAINS_SIGNING_KEY`, `JETBRAINS_SIGNING_CERT` | base64 of the encrypted private key and the certificate chain (PEM) |
+| Secret | `JETBRAINS_SIGNING_PASSPHRASE` | the private key's passphrase |
+
+Each job gets only its own secrets. The environment requires the
+maintainer's approval and only allows `v*` tags and `main`.
+
+**Dry run**: Actions → Release → Run workflow (on `main`) builds, then runs
+the three store jobs with `--check`: they sign in and read each item's status
+(and sign and verify the JetBrains jar) without uploading anything. Use it
+after changing any of the settings above.
 
 `.github/workflows/ci.yml` runs `npm run release:dist` on every push and pull
 request, so problems show up before a tag is pushed. Fallback if Actions is

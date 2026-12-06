@@ -4,6 +4,13 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
+## Unreleased
+
+- **Chrome, Firefox, JetBrains**: the release workflow now publishes new
+  versions to the Chrome Web Store, addons.mozilla.org and the JetBrains
+  Marketplace (`scripts/publish-store.mjs`), signing the JetBrains plugin.
+  "Run workflow" checks the store credentials without uploading.
+
 ## 0.3.2 (2026-12-06)
 
 No color changes.

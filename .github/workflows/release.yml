@@ -5,18 +5,31 @@
 #    Publishing (OpenID Connect). No tokens are stored in this repository.
 #    npm is stage-only: the version waits on npmjs.com until a maintainer
 #    approves it with 2FA (npm stage approve, or Staged Packages on the site).
-# 3. github-release: creates the GitHub Release, only after both stores
-#    succeed.
+# 3. publish-chrome, publish-firefox and publish-jetbrains: submit the same
+#    files to the Chrome Web Store, addons.mozilla.org and the JetBrains
+#    Marketplace (scripts/publish-store.mjs). Chrome signs in with Workload
+#    Identity Federation (no stored key); AMO and JetBrains use secrets of the
+#    "release" environment, each job only its own. Each store then reviews
+#    the version.
+# 4. github-release: creates the GitHub Release, only after the VS Code and
+#    npm jobs succeed. It doesn't wait for the browser and IDE stores, so a
+#    store outage can't hold up the release; rerun a failed store job.
 #
-# The publish jobs use the "release" environment. Trusted Publishing policies
-# on the Marketplace (publisher jazzykid) and npm (package ile-oyo-theme) name
-# this repository, this file and that environment. See docs/architecture.md,
-# "Releasing".
+# The publish jobs use the "release" environment, which needs the
+# maintainer's approval. Trusted Publishing policies on the Marketplace
+# (publisher jazzykid) and npm (package ile-oyo-theme) name this repository,
+# this file and that environment. See docs/architecture.md, "Releasing".
+#
+# "Run workflow" (from main) is a dry run: it builds, then runs the three
+# store jobs with --check, which signs in and reads each item's status (and
+# signs and verifies the JetBrains jar) without uploading anything. VS Code,
+# npm and the GitHub Release are skipped.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions: {}
 
@@ -39,11 +52,15 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       # Fails unless the tag is v<palette version>.
-      - run: node scripts/release.mjs --tag "$GITHUB_REF_NAME"
+      - if: github.event_name == 'push'
+        run: node scripts/release.mjs --tag "$GITHUB_REF_NAME"
+      - if: github.event_name != 'push'
+        run: node scripts/release.mjs
       # Catches a bad package spec, or a version that's already on npm,
       # before anything is published. Keep the ./ prefix: without it npm
       # reads dist/<file> as a GitHub repo.
-      - run: npm publish --dry-run ./dist/ile-oyo-theme-*.tgz
+      - if: github.event_name == 'push'
+        run: npm publish --dry-run ./dist/ile-oyo-theme-*.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
@@ -51,6 +68,7 @@ jobs:
           retention-days: 30
 
   publish-vscode:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     environment: release
@@ -74,6 +92,7 @@ jobs:
       - run: npx vsce publish --oidc --skip-duplicate --packagePath ./dist/ile-oyo-theme-*.vsix
 
   publish-npm:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     environment: release
@@ -96,7 +115,97 @@ jobs:
       # Keep the ./ prefix: without it npm reads dist/<file> as a GitHub repo.
       - run: npm stage publish ./dist/ile-oyo-theme-*.tgz
 
+  publish-chrome:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+      # GitHub's OIDC token → a short-lived Google access token for the
+      # chrome-publisher service account. No key file is written.
+      - id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+      - env:
+          CHROME_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_ITEM_ALE: ${{ vars.CHROME_ITEM_ALE }}
+          CHROME_ITEM_OSAN: ${{ vars.CHROME_ITEM_OSAN }}
+          CHECK: ${{ github.event_name != 'push' && '--check' || '' }}
+        run: node scripts/publish-store.mjs chrome $CHECK
+
+  publish-firefox:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+      - env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          CHECK: ${{ github.event_name != 'push' && '--check' || '' }}
+        run: node scripts/publish-store.mjs firefox $CHECK
+
+  publish-jetbrains:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+      # Signs the jar with the maintainer's key (the signer jar is pinned by
+      # checksum in the script), verifies it, then uploads it. Java comes with
+      # the runner.
+      - env:
+          JETBRAINS_TOKEN: ${{ secrets.JETBRAINS_TOKEN }}
+          JETBRAINS_SIGNING_KEY: ${{ secrets.JETBRAINS_SIGNING_KEY }}
+          JETBRAINS_SIGNING_CERT: ${{ secrets.JETBRAINS_SIGNING_CERT }}
+          JETBRAINS_SIGNING_PASSPHRASE: ${{ secrets.JETBRAINS_SIGNING_PASSPHRASE }}
+          CHECK: ${{ github.event_name != 'push' && '--check' || '' }}
+        run: node scripts/publish-store.mjs jetbrains $CHECK
+
   github-release:
+    if: github.event_name == 'push'
     needs: [publish-vscode, publish-npm]
     runs-on: ubuntu-latest
     permissions:
