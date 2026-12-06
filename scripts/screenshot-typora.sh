@@ -44,7 +44,8 @@ restore() {
   # Replace the whole domain with the saved copy (import alone merges).
   defaults delete "$DOMAIN" 2>/dev/null || true
   if [ "$had_prefs" = 1 ]; then defaults import "$DOMAIN" "$TMP/prefs.plist"; fi
-  for name in "${added[@]}"; do rm -f "$THEMES/$name"; done
+  # ${added[@]+…}: an empty array is an error under set -u in macOS bash 3.2.
+  for name in ${added[@]+"${added[@]}"}; do rm -f "$THEMES/$name"; done
   for f in "$TMP"/*.css; do [ -e "$f" ] && cp "$f" "$THEMES/"; done
   rm -rf "$TMP"
 }
@@ -66,7 +67,13 @@ for id in ale osan; do
   defaults write "$DOMAIN" backgroundColor2 -array "$r" "$g" "$b" 1
   defaults write "$DOMAIN" ClosedWindowFrame -string "{{200, 200}, {1180, 940}}"
   defaults write "$DOMAIN" useCustomFontSize -bool false
-  open -a Typora "$TMP/weaving.md"
+  # Right after the previous variant's quit, Launch Services can refuse the
+  # open (error -600) while Typora is still exiting; retry.
+  for try in 1 2 3; do
+    open -a Typora "$TMP/weaving.md" && break
+    [ "$try" = 3 ] && exit 1
+    sleep 3
+  done
   sleep 6
   win="$(osascript -l JavaScript "$ROOT/scripts/lib/window-id.js" Typora weaving)"
   if [ -z "$win" ]; then echo "Typora window with weaving.md not found" >&2; exit 1; fi
