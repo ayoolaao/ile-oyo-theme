@@ -42,10 +42,10 @@ fast-theme /path/to/ile-oyo-ale.ini
 ```
 
 If you use zsh-autosuggestions, add this to `~/.zshrc` (Alẹ́; for Ọ̀sán use
-`#576788`):
+`#4B5A7A`):
 
 ```zsh
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#8994AA'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#99A4BA'
 ```
 
 Colors are 24-bit. In terminals without 24-bit color, zsh picks the nearest

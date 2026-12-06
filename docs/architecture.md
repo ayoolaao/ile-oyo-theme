@@ -114,11 +114,18 @@ Borrowed from Dracula, per variant:
 Colors start from the author's draft palette. A draft color that fails a rule
 keeps its OKLCH hue and chroma; only its lightness moves, just far enough to
 pass (target 4.6:1, so hex rounding can't drop it below 4.5). Stored as hex.
+Since 2026-12-06 the code colors also pass on the current-line highlight, so
+those that were at 4.6:1 on `bg` moved (lightness only) to about 5.6:1, and
+Alẹ́'s text is a less yellow sányán, `#ECE7DF` (same lightness and hue as
+`#F4E6CE`, 35% of its chroma).
 
 ## Rules
 
 - **Contrast:** every text color (fg, comment, each accent) must reach
-  **4.5:1** against its variant's `bg` (WCAG 2.1 AA).
+  **4.5:1** against its variant's `bg` (WCAG 2.1 AA), and also on the
+  current-line highlight (`other.line_highlight` blended onto `bg`, the
+  strongest highlight any target uses), so code on the cursor's line stays
+  readable.
 - **Status colors:** `status` has exactly error, warning, info and success,
   no two alike, each 4.5:1 or more against `bg`, `ui.bg_dark` and
   `ui.bg_darker`.
@@ -167,9 +174,9 @@ separate from them, so status can be clearer without changing code colors:
 
 | Status | Alẹ́ | Ọ̀sán | Seen as |
 | ------ | --- | ---- | ------- |
-| error | `#EC6C64` (= red) | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
+| error | `#EC6C64` | `#A52A2A` (= red) | errors, failed validation, Typora "caution" alerts |
 | warning | `#DAA520` (= yellow) | `#7A5601` (yellow, darker) | warnings, Typora "warning" alerts |
-| info | `#6E9DF5` (= blue) | `#35589D` (= blue) | info markers, Typora "note" alerts |
+| info | `#6E9DF5` | `#35589D` (= blue) | info markers, Typora "note" alerts |
 | success | `#5DA44E` | `#246B11` | success, Typora "tip" alerts |
 
 Success is a leaf green (OKLCH hue 140, chroma 0.14), not the olive code
@@ -368,9 +375,8 @@ palette colors blended onto the background (`blend` in
 `scripts/lib/palette.mjs`), with the same strengths as the VS Code theme.
 `metadata.revision` comes from the version (0.1.3 → 103), so Kate prefers the
 newest copy. `tests/kate.test.mjs` checks the full key sets, palette colors and
-4.5:1 text. On the current-line highlight most accents fall to about 3.8:1
-(as in Xcode; about 4.1:1 in VS Code); the palette rules only cover the
-background.
+4.5:1 text. Text keeps 4.5:1 on the current-line highlight too (a palette
+rule).
 
 ## Target: Terminal.app
 
@@ -436,7 +442,7 @@ translucent `other.non_text`; syntax colors follow the syntax roles
 (operators share keyword pink). Every other color is opaque and from the
 palette; only `glass-shadow-color` is not (a black or ẹtù-tinted shadow).
 
-The accents are tuned to 4.6:1 on `bg`, so in Alẹ́ every surface that carries
+Status colors and `ui.muted` sit near 4.6:1 on `bg`, so in Alẹ́ every surface that carries
 colored or muted text sits darker than `bg` (cards `ui.bg_dark`, sidebar
 `ui.bg_darker`); lighter cards dropped them to about 4:1. Ọ̀sán's cards are
 lighter (`ui.bg_light`). Surfaces stay opaque: translucent ones (as in
