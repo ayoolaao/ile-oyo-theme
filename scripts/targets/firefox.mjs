@@ -7,7 +7,7 @@
 // line, inactive tab text uses ui.muted, and fields match VS Code's inputs.
 
 export const DIR = 'themes/firefox';
-export const ID = 'ile-oyo-theme@jazzykid.com';
+export const ID = 'ile-oyo@jazzykid.com';
 
 /** theme.colors for one variant. Values are CSS colors (#RRGGBB or #RRGGBBAA). */
 export function colors(v) {
