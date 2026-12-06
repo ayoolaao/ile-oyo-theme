@@ -4,7 +4,9 @@ All notable changes to Ilé-Ọ̀yọ́ are listed here. Versions follow
 [Semantic Versioning](https://semver.org/): a color change that alters how a
 theme looks is a minor version; a fix that doesn't is a patch.
 
-## Unreleased
+## 0.3.1 (2026-12-05)
+
+No color changes.
 
 - **Firefox**: the add-on ID is now `ile-oyo@jazzykid.com`, for its
   addons.mozilla.org listing (the old ID was used by a deleted draft there,
