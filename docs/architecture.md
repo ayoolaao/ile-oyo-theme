@@ -113,6 +113,9 @@ Borrowed from Dracula, per variant:
 - `ansi`: color0–color15 for terminals
 - `other`: translucent overlays (line highlight, tab drop, etc.)
 
+Beside the variants, `cloth` names the aṣọ-òkè family each color comes from
+(see Cloth families).
+
 Colors start from the author's draft palette. A draft color that fails a rule
 keeps its OKLCH hue and chroma; only its lightness moves, just far enough to
 pass (target 4.6:1, so hex rounding can't drop it below 4.5). Stored as hex.
@@ -143,9 +146,31 @@ Alẹ́'s text is a less yellow sányán, `#ECE7DF` (same lightness and hue as
   pass on `bg`, where code is.)
 - **Distinct accents:** no two syntax accents share a hex value, and none equals
   `bg`.
+- **Cloth families:** every text and code color (`bg`, `fg`, `selection`,
+  `comment`, each accent) of every variant is in exactly one `cloth` family,
+  and every ref resolves.
 - **One source:** generated files are never hand-edited.
 - **Enforced:** `npm run check` (scripts/check-palette.mjs) tests all of the
   above and exits non-zero on any failure.
+
+## Cloth families
+
+`cloth` in `palette/ile-oyo.json` groups the colors by the aṣọ-òkè cloth they
+come from, for anything that explains the palette (jazzykid.com's palette
+page reads it from each release). Generated theme files don't use it.
+
+| Id | Name | Gloss | Colors |
+| -- | ---- | ----- | ------ |
+| `etu` | ẹtù | indigo | Alẹ́'s grounds, selection, comment and muted text; Ọ̀sán's text, comment and muted text |
+| `sanyan` | sányán | beige | Alẹ́'s text; Ọ̀sán's grounds and selection |
+| `alaari` | àlàárì | crimson | red and pink, both variants |
+| `owu` | òwú | the cotton threads | orange, yellow, green, cyan, blue and purple, both variants |
+
+Each family lists color refs, `<variant>.<group>.<key>`, where the variant is
+`ale`, `osan` or `*` (both) and the group is `palette` or `ui`. Ọ̀sán's
+`ui.bg_lighter` (white) and the status, ANSI and overlay colors belong to no
+family. The spelling and tone marks of òwú are still to be confirmed by a
+Yoruba speaker.
 
 ## Syntax roles
 
