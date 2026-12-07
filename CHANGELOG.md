@@ -6,6 +6,9 @@ theme looks is a minor version; a fix that doesn't is a patch.
 
 ## Unreleased
 
+- **Store links**: `stores.json` lists the live store and registry listings
+  (VS Code Marketplace, JetBrains Marketplace, both Chrome Web Store items,
+  npm). The release notes take their store links from it.
 - **Alẹ́ text** is a less yellow sányán, `#ECE7DF` (was `#F4E6CE`), at the
   same contrast (11.4:1). Ọ̀sán's background stays `#F4E6CE`.
 - **Code on the current line stays readable**: every text color now reaches
