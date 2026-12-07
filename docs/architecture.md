@@ -55,9 +55,11 @@ Generators live in `scripts/targets/`. More apps are planned for v0.2
 
 ```
 palette/ile-oyo.json           the only place colors are defined (both variants)
+stores.json                    live store and registry listings, by app (see Store links)
 
 scripts/lib/palette.mjs        load + validate (rules below); shared by check and build
 scripts/lib/syntax.mjs         syntax roles (below), shared by every code-coloring target
+scripts/lib/stores.mjs         load + validate stores.json; used by release.mjs
 scripts/lib/status.mjs         status colors and their tints (below), for every target that shows status
 scripts/lib/changelog.mjs      reads one version's CHANGELOG entry
 scripts/check-palette.mjs      npm run check
@@ -511,6 +513,23 @@ Node.js (installed via nvm). Dev dependencies, pinned exactly: `sass` 1.83.0
 and `typescript` 5.6.3 (tests), `@vscode/vsce` 4.1.0 (packaging and publishing), `web-ext` 10.8.0 (Firefox lint and packaging). The build
 itself has no dependencies. The root `package.json` is private
 (`ile-oyo-theme-repo`) and never published.
+
+## Store links
+
+`stores.json` lists every store or registry listing people can install from
+today, by app folder (`themes/<app>`): the store's name, the listing's id and
+its URL, and for one-listing-per-variant stores (Chrome) the variant. Only
+live listings go in; add one when a store approves it (Firefox's AMO listing
+is still in review).
+
+- `scripts/release.mjs` checks it before packaging and takes the release
+  notes' store links from it.
+- jazzykid.com reads it at each release tag for its store buttons.
+- `tests/stores.test.mjs`: every key is an app folder, every URL is https,
+  every variant exists.
+
+The README's targets table links the same listings by hand; keep them in
+step.
 
 ## Packages
 

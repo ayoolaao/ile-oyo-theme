@@ -28,6 +28,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { join } from 'node:path';
 import { changelogSection } from './lib/changelog.mjs';
 import { ROOT, loadPalette } from './lib/palette.mjs';
+import { loadStores, validateStores, storeUrl, storeContext } from './lib/stores.mjs';
 
 const DIST = join(ROOT, 'dist');
 const { version } = loadPalette();
@@ -40,6 +41,12 @@ if (tagIndex !== -1) {
     process.exit(1);
   }
 }
+
+// Store links for the release notes; checked before anything is packaged.
+const stores = loadStores();
+const storeErrors = validateStores(stores, storeContext());
+if (storeErrors.length) throw new Error(`stores.json: ${storeErrors.join('; ')}`);
+const url = (app, variant) => storeUrl(stores, app, variant);
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
@@ -115,19 +122,19 @@ const sums = expected
 const notes = `${changelogSection(readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8'), version)}
 
 ### Install
-- **VS Code**: [Marketplace](https://marketplace.visualstudio.com/items?itemName=jazzykid.ile-oyo-theme) (\`code --install-extension jazzykid.ile-oyo-theme\`), or \`code --install-extension ile-oyo-theme-${version}.vsix\`.
+- **VS Code**: [Marketplace](${url('vscode')}) (\`code --install-extension jazzykid.ile-oyo-theme\`), or \`code --install-extension ile-oyo-theme-${version}.vsix\`.
   Then pick **Ilé-Ọ̀yọ́ Alẹ́** or **Ilé-Ọ̀yọ́ Ọ̀sán** under Preferences: Color Theme.
 - **iTerm2**: double-click an \`.itermcolors\` file, or iTerm2 → Settings → Profiles → Colors → Color Presets → Import.
 - **Terminal.app**: double-click an \`.terminal\` file (or Terminal → Settings → Profiles → … → Import…).
 - **Xcode 27**: copy the \`.xcworkspacecolortheme\` files to \`~/Library/Developer/Xcode/UserData/FontAndColorThemes/\` and restart Xcode (remove any Ile-Oyo \`.xccolortheme\` there first), then pick the theme in Settings → Appearance. **Xcode 26 and earlier**: copy the \`.xccolortheme\` files to the same folder and restart Xcode.
 - **Firefox**: addons.mozilla.org listing coming soon. To try it now: \`about:debugging\` → This Firefox → Load Temporary Add-on… → select \`ile-oyo-firefox-${version}.zip\`.
-- **Chrome** (and other Chromium browsers): Chrome Web Store, [Ilé-Ọ̀yọ́ Alẹ́](https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp) (dark) or [Ilé-Ọ̀yọ́ Ọ̀sán](https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh) (light). Or unpacked: unzip \`ile-oyo-chrome-ale-${version}.zip\` (dark) or \`ile-oyo-chrome-osan-${version}.zip\` (light), open \`chrome://extensions\`, turn on Developer mode, click Load unpacked and select the unzipped folder.
-- **JetBrains IDEs** (IntelliJ IDEA, PyCharm, WebStorm, …; 2025.3 or later): Settings → Plugins → Marketplace, search for Ile-Oyo ([Marketplace page](https://plugins.jetbrains.com/plugin/37107-ile-oyo)). Or from disk: Settings → Plugins → ⚙ → Install Plugin from Disk… → select \`ile-oyo-jetbrains-${version}.jar\`, then pick the theme in Settings → Appearance & Behavior → Appearance. For the editor colors only: Settings → Editor → Color Scheme → ⚙ → Import Scheme…, then select an \`.icls\` file.
+- **Chrome** (and other Chromium browsers): Chrome Web Store, [Ilé-Ọ̀yọ́ Alẹ́](${url('chrome', 'ale')}) (dark) or [Ilé-Ọ̀yọ́ Ọ̀sán](${url('chrome', 'osan')}) (light). Or unpacked: unzip \`ile-oyo-chrome-ale-${version}.zip\` (dark) or \`ile-oyo-chrome-osan-${version}.zip\` (light), open \`chrome://extensions\`, turn on Developer mode, click Load unpacked and select the unzipped folder.
+- **JetBrains IDEs** (IntelliJ IDEA, PyCharm, WebStorm, …; 2025.3 or later): Settings → Plugins → Marketplace, search for Ile-Oyo ([Marketplace page](${url('jetbrains')})). Or from disk: Settings → Plugins → ⚙ → Install Plugin from Disk… → select \`ile-oyo-jetbrains-${version}.jar\`, then pick the theme in Settings → Appearance & Behavior → Appearance. For the editor colors only: Settings → Editor → Color Scheme → ⚙ → Import Scheme…, then select an \`.icls\` file.
 - **Kate** (and KWrite, KDevelop): Settings → Configure Kate… (macOS: Kate → Settings…) → Color Themes → Import…, then select an \`ile-oyo-*.theme\` file.
 - **Typora**: Settings → Appearance → Open Theme Folder, copy \`ile-oyo-ale.css\` / \`ile-oyo-osan.css\` there, restart Typora and pick Ile Oyo Ale or Ile Oyo Osan from the Themes menu.
 - **Zsh**: with zsh-syntax-highlighting, add \`source /path/to/ile-oyo-ale.zsh\` (or \`ile-oyo-osan.zsh\`) to \`~/.zshrc\` after the plugin; it also colors zsh-autosuggestions. With fast-syntax-highlighting, run \`fast-theme /path/to/ile-oyo-ale.ini\` once.
 - **Arcane**: Settings → Appearance → Application Theme → Import theme, then drop in \`ile-oyo-arcane.json\` (or paste its contents). It follows Arcane's light/dark mode.
-- **CSS**: [\`npm install ile-oyo-theme\`](https://www.npmjs.com/package/ile-oyo-theme), or copy the files from \`themes/css/\`.
+- **CSS**: [\`npm install ile-oyo-theme\`](${url('css')}), or copy the files from \`themes/css/\`.
 
 ### SHA-256
 \`\`\`
