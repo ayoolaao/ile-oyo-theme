@@ -16,10 +16,11 @@ The page in the screenshots is the CSS theme's demo (`themes/css/demo.html`).
 
 ## Install
 
-From addons.mozilla.org: coming soon.
+From Firefox Add-ons: [Ilé-Ọ̀yọ́ (Ile-Oyo)](https://addons.mozilla.org/firefox/addon/ile-oyo-theme/), then
+**Add to Firefox**.
 
-To try it before then, load it as a temporary add-on (removed when Firefox
-quits):
+To try a local build instead, load it as a temporary add-on (removed when
+Firefox quits):
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in this folder.

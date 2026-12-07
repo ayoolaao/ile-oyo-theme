@@ -77,11 +77,21 @@ export const TEXT_PAIRS = [
   ['ntp_text', 'ntp_card_background'],
 ];
 
+/** A name without accents or other marks: Ilé-Ọ̀yọ́ → Ile-Oyo. */
+export const plainName = (name) => name.normalize('NFD').replace(/\p{M}/gu, '');
+
+/**
+ * The add-on name. addons.mozilla.org search doesn't match "Ile Oyo" to
+ * "Ilé-Ọ̀yọ́", and AMO takes the listing name from the manifest on each
+ * upload, so the plain spelling goes in the name: Ilé-Ọ̀yọ́ (Ile-Oyo).
+ */
+export const addonName = (name) => (plainName(name) === name ? name : `${name} (${plainName(name)})`);
+
 export function manifest(palette) {
   const { ale, osan } = palette.variants;
   return {
     manifest_version: 3,
-    name: palette.name,
+    name: addonName(palette.name),
     version: palette.version,
     description: `${palette.name}: ${osan.name} (${osan.meaning}, light) and ${ale.name} (${ale.meaning}, dark), switching with your system.`,
     author: 'Ayoola Abimbola',
