@@ -6,6 +6,9 @@ theme looks is a minor version; a fix that doesn't is a patch.
 
 ## Unreleased
 
+- **Palette**: `cloth` in `palette/ile-oyo.json` names the aṣọ-òkè family
+  of every text and code color (ẹtù, sányán, àlàárì, òwú), checked by
+  `npm run check`. Generated theme files are unchanged.
 - **Alẹ́ text** is a less yellow sányán, `#ECE7DF` (was `#F4E6CE`), at the
   same contrast (11.4:1). Ọ̀sán's background stays `#F4E6CE`.
 - **Code on the current line stays readable**: every text color now reaches
