@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, MIN, loadPalette, contrast, parseHex } from '../scripts/lib/palette.mjs';
-import { DIR, ID, TEXT_PAIRS, colors, manifest } from '../scripts/targets/firefox.mjs';
+import { DIR, ID, TEXT_PAIRS, colors, manifest, plainName, addonName } from '../scripts/targets/firefox.mjs';
 
 const palette = loadPalette();
 
@@ -56,3 +56,12 @@ for (const id of ['ale', 'osan']) {
     }
   });
 }
+
+test('the add-on name carries a plain spelling for AMO search', () => {
+  assert.equal(plainName('Ilé-Ọ̀yọ́'), 'Ile-Oyo');
+  assert.equal(addonName('Ilé-Ọ̀yọ́'), 'Ilé-Ọ̀yọ́ (Ile-Oyo)');
+  assert.equal(addonName('Plain'), 'Plain');
+  assert.equal(manifest(palette).name, 'Ilé-Ọ̀yọ́ (Ile-Oyo)');
+  // AMO allows names up to 50 characters.
+  assert.ok(manifest(palette).name.length <= 50);
+});

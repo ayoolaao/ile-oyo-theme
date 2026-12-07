@@ -6,6 +6,8 @@ theme looks is a minor version; a fix that doesn't is a patch.
 
 ## Unreleased
 
+- **Firefox** is on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ile-oyo-theme/).
+  Its name is now `Ilé-Ọ̀yọ́ (Ile-Oyo)` so searching "Ile Oyo" finds it.
 - **Palette**: `cloth` in `palette/ile-oyo.json` names the aṣọ-òkè family
   of every text and code color (ẹtù, sányán, àlàárì, òwú), checked by
   `npm run check`. Generated theme files are unchanged.

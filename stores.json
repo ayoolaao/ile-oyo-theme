@@ -6,6 +6,9 @@
   "jetbrains": [
     { "store": "JetBrains Marketplace", "id": "37107", "url": "https://plugins.jetbrains.com/plugin/37107-ile-oyo" }
   ],
+  "firefox": [
+    { "store": "Firefox Add-ons", "id": "ile-oyo-theme", "url": "https://addons.mozilla.org/firefox/addon/ile-oyo-theme/" }
+  ],
   "chrome": [
     { "store": "Chrome Web Store", "variant": "ale", "id": "megdpgmgcpemjlpblgipchjjhmepmahp", "url": "https://chromewebstore.google.com/detail/megdpgmgcpemjlpblgipchjjhmepmahp" },
     { "store": "Chrome Web Store", "variant": "osan", "id": "pphaaicagihjojehmboaeejbjifclpmh", "url": "https://chromewebstore.google.com/detail/pphaaicagihjojehmboaeejbjifclpmh" }

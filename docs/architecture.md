@@ -38,7 +38,7 @@ Avoid attributing the palette to *adire*: it is associated with Abẹ́òkúta, 
 | CSS | `themes/css/` | `css.mjs` | both in one stylesheet | npm `ile-oyo-theme` |
 | VS Code | `themes/vscode/` | `vscode.mjs` | two themes in one extension | Marketplace `jazzykid.ile-oyo-theme`, GitHub Releases |
 | Xcode | `themes/xcode/` | `xcode.mjs`, `xcode-workspace.mjs` | one `.xccolortheme` (Xcode 26 and earlier) and one `.xcworkspacecolortheme` (Xcode 27) each | GitHub Releases |
-| Firefox | `themes/firefox/` | `firefox.mjs` | one theme, switches with the system | addons.mozilla.org (coming), GitHub Releases |
+| Firefox | `themes/firefox/` | `firefox.mjs` | one theme, switches with the system | addons.mozilla.org (`ile-oyo-theme`, "Ilé-Ọ̀yọ́ (Ile-Oyo)"), GitHub Releases |
 | Chrome | `themes/chrome/` | `chrome.mjs` | one theme extension each | Chrome Web Store (items `megdpgmgcpemjlpblgipchjjhmepmahp`, `pphaaicagihjojehmboaeejbjifclpmh`), GitHub Releases |
 | JetBrains | `themes/jetbrains/` | `jetbrains.mjs` | one `.icls` editor scheme each | GitHub Releases |
 | JetBrains IDE theme | `themes/jetbrains/plugin/` | `jetbrains-theme.mjs` | two themes in one plugin (`.jar`) | JetBrains Marketplace (plugin 37107, "Ile-Oyo"), GitHub Releases |
@@ -335,6 +335,12 @@ VS Code's inputs, popups `ui.bg_light`, sidebar `ui.bg_dark`.
 is a palette color, and 4.5:1 for 12 text/background pairs. `npm test` also
 runs `web-ext lint` (Mozilla's add-on linter) with warnings as errors.
 
+The add-on's name is `Ilé-Ọ̀yọ́ (Ile-Oyo)`, the palette name plus its plain
+spelling (`addonName`). addons.mozilla.org search doesn't match plain letters
+to accented ones, so without it "Ile Oyo" only matched the description and
+ranked below themes with similar names. AMO takes the listing name from the
+manifest on each upload.
+
 ## Target: Chrome
 
 One static theme extension per variant in `themes/chrome/ale/` and
@@ -519,8 +525,7 @@ itself has no dependencies. The root `package.json` is private
 `stores.json` lists every store or registry listing people can install from
 today, by app folder (`themes/<app>`): the store's name, the listing's id and
 its URL, and for one-listing-per-variant stores (Chrome) the variant. Only
-live listings go in; add one when a store approves it (Firefox's AMO listing
-is still in review).
+live listings go in; add one when a store approves it.
 
 - `scripts/release.mjs` checks it before packaging and takes the release
   notes' store links from it.

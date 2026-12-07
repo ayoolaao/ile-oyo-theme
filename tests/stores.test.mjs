@@ -27,5 +27,5 @@ test('bad entries are reported', () => {
 });
 
 test('storeUrl throws for an app with no listing', () => {
-  assert.throws(() => storeUrl(loadStores(), 'firefox'), /no listing for firefox/);
+  assert.throws(() => storeUrl(loadStores(), 'xcode'), /no listing for xcode/);
 });
