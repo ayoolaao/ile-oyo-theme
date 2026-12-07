@@ -2,6 +2,59 @@
   "name": "Ilé-Ọ̀yọ́",
   "description": "Home of Ọ̀yọ́. A color theme woven from aṣọ-òkè: ẹtù indigo, sányán beige, àlàárì crimson.",
   "version": "0.3.2",
+  "cloth": {
+    "etu": {
+      "name": "ẹtù",
+      "gloss": "indigo",
+      "colors": [
+        "ale.ui.bg_darker",
+        "ale.ui.bg_dark",
+        "ale.palette.bg",
+        "ale.ui.bg_light",
+        "ale.ui.bg_lighter",
+        "ale.ui.float",
+        "ale.palette.selection",
+        "ale.palette.comment",
+        "ale.ui.muted",
+        "osan.palette.fg",
+        "osan.palette.comment",
+        "osan.ui.muted"
+      ]
+    },
+    "sanyan": {
+      "name": "sányán",
+      "gloss": "beige",
+      "colors": [
+        "ale.palette.fg",
+        "osan.palette.bg",
+        "osan.ui.bg_dark",
+        "osan.ui.bg_darker",
+        "osan.ui.bg_light",
+        "osan.ui.float",
+        "osan.palette.selection"
+      ]
+    },
+    "alaari": {
+      "name": "àlàárì",
+      "gloss": "crimson",
+      "colors": [
+        "*.palette.red",
+        "*.palette.pink"
+      ]
+    },
+    "owu": {
+      "name": "òwú",
+      "gloss": "the cotton threads",
+      "colors": [
+        "*.palette.orange",
+        "*.palette.yellow",
+        "*.palette.green",
+        "*.palette.cyan",
+        "*.palette.blue",
+        "*.palette.purple"
+      ]
+    }
+  },
   "variants": {
     "ale": {
       "name": "Alẹ́",

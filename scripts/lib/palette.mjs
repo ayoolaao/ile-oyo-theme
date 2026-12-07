@@ -128,5 +128,61 @@ export function validate(palette) {
       if (r < MIN) errors.push(`${tag}: ansi color${i} ${hex} is ${r.toFixed(2)}:1 against bg`);
     }
   }
+  errors.push(...validateCloth(palette));
+  return errors;
+}
+
+/** The palette colors every variant must place in exactly one cloth family. */
+export const CLOTH_REQUIRED = ['bg', 'fg', 'selection', 'comment', ...ACCENTS].map((k) => `palette.${k}`);
+
+/**
+ * Expand a cloth family's color refs ("ale.ui.bg_dark", "*.palette.red") into
+ * [variantId, "group.key"] pairs.
+ */
+export function clothRefs(palette, family) {
+  const out = [];
+  for (const ref of family.colors ?? []) {
+    const [variant, ...path] = ref.split('.');
+    const ids = variant === '*' ? Object.keys(palette.variants) : [variant];
+    for (const id of ids) out.push([id, path.join('.')]);
+  }
+  return out;
+}
+
+/**
+ * The aṣọ-òkè families (palette.cloth): each has a name, a gloss and color
+ * refs that resolve; every text and code color (CLOTH_REQUIRED) of every
+ * variant is in exactly one family.
+ */
+export function validateCloth(palette) {
+  const errors = [];
+  const cloth = palette.cloth;
+  if (!cloth || typeof cloth !== 'object') return ['cloth: missing (the aṣọ-òkè families)'];
+  const owner = new Map();
+  for (const [fid, f] of Object.entries(cloth)) {
+    if (typeof f.name !== 'string' || !f.name) errors.push(`cloth.${fid}: name is missing`);
+    if (typeof f.gloss !== 'string' || !f.gloss) errors.push(`cloth.${fid}: gloss is missing`);
+    if (!Array.isArray(f.colors) || !f.colors.length) {
+      errors.push(`cloth.${fid}: colors must be a non-empty list`);
+      continue;
+    }
+    for (const ref of f.colors) {
+      if (!/^(\*|[a-z]+)\.(palette|ui)\.[a-z_]+$/.test(ref)) errors.push(`cloth.${fid}: "${ref}" is not <variant|*>.<palette|ui>.<key>`);
+    }
+    for (const [id, path] of clothRefs(palette, f)) {
+      const [group, key] = path.split('.');
+      const v = palette.variants[id];
+      if (!v) { errors.push(`cloth.${fid}: no variant "${id}"`); continue; }
+      if (!v[group] || !(key in v[group])) { errors.push(`cloth.${fid}: ${id}.${path} doesn't exist`); continue; }
+      const at = `${id}.${path}`;
+      if (owner.has(at)) errors.push(`cloth: ${at} is in both ${owner.get(at)} and ${fid}`);
+      owner.set(at, fid);
+    }
+  }
+  for (const id of Object.keys(palette.variants)) {
+    for (const path of CLOTH_REQUIRED) {
+      if (!owner.has(`${id}.${path}`)) errors.push(`cloth: ${id}.${path} is in no family`);
+    }
+  }
   return errors;
 }
